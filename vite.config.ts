@@ -7,18 +7,22 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 3000,
+    hmr: {
+      overlay: false,
+    },
     watch: {
       ignored: ['**/assets/**', '**/dist/**', '**/.git/**'],
     },
   },
   build: {
-    chunkSizeWarningLimit: 2500,
+    chunkSizeWarningLimit: 3500,
     rollupOptions: {
       output: {
+        inlineDynamicImports: true,
         entryFileNames: 'assets/index.js',
-        chunkFileNames: 'assets/[name].js',
         assetFileNames: 'assets/[name].[ext]',
       },
     },
   },
 });
+

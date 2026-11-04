@@ -5,20 +5,14 @@ import {
   Search,
   ZoomIn,
   Sparkles,
-  ShieldCheck,
-  Maximize2,
   Sliders,
-  Layers,
   ArrowRight,
-  ExternalLink,
   Code2,
   Activity,
   Zap,
   Tag,
   Grid,
   Columns3,
-  Flame,
-  CheckCircle2,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TiltCard } from './TiltCard';
@@ -34,7 +28,7 @@ export interface GalleryPhotoItem {
   title: string;
   sensorName: string;
   sensorModel: string;
-  filename: string;
+  viewLabel: string;
   imagePath: string;
   category: 'environmental' | 'motion' | 'optical' | 'physical' | 'magnetic' | 'soil';
   categoryLabel: string;
@@ -53,7 +47,7 @@ export const SENSOR_GALLERY_PHOTOS: GalleryPhotoItem[] = [
     title: 'DHT11 Temp & Humidity Sensor — Primary Macro',
     sensorName: 'DHT11 Temperature & Humidity Sensor',
     sensorModel: 'DHT11',
-    filename: 'temp hum.JPG',
+    viewLabel: 'Primary Macro',
     imagePath: '/media/sensors/temp hum.JPG',
     category: 'environmental',
     categoryLabel: 'Environmental',
@@ -70,7 +64,7 @@ export const SENSOR_GALLERY_PHOTOS: GalleryPhotoItem[] = [
     title: 'DHT11 Digital Module — Oblique Close-Up',
     sensorName: 'DHT11 Temperature & Humidity Sensor',
     sensorModel: 'DHT11',
-    filename: 'temp hu.JPG',
+    viewLabel: 'Oblique Angle',
     imagePath: '/media/sensors/temp hu.JPG',
     category: 'environmental',
     categoryLabel: 'Environmental',
@@ -84,10 +78,10 @@ export const SENSOR_GALLERY_PHOTOS: GalleryPhotoItem[] = [
   {
     id: 'photo-ultrasonic-1',
     sensorId: 'hc-sr04',
-    title: 'HC-SR04 Ultrasonic Sonar Module — Front Transducers',
+    title: 'HC-SR04 Ultrasonic Sonar Module — Transducer Array',
     sensorName: 'HC-SR04 Ultrasonic Ranging Module',
     sensorModel: 'HC-SR04',
-    filename: 'ultrasonic.JPG',
+    viewLabel: 'Transducer Array',
     imagePath: '/media/sensors/ultrasonic.JPG',
     category: 'motion',
     categoryLabel: 'Distance & Sonar',
@@ -96,15 +90,15 @@ export const SENSOR_GALLERY_PHOTOS: GalleryPhotoItem[] = [
     voltage: '5.0V DC',
     interfaceType: 'TTL Trigger / Echo Pulse',
     highlights: ['2cm to 400cm range', '3mm precision resolution', 'Non-contact acoustic echolocation'],
-    keyComponents: ['40kHz Piezo emitter', '40kHz Piezo receiver', 'MAX232/LM324 signal conditioning'],
+    keyComponents: ['40kHz Piezo emitter', '40kHz Piezo receiver', 'MAX232/LM324 conditioning'],
   },
   {
     id: 'photo-ir-1',
     sensorId: 'tcrt5000',
-    title: 'Infrared Reflective Optical Sensor — Macro Angle A',
+    title: 'Infrared Reflective Optical Sensor — Macro Angle',
     sensorName: 'TCRT5000 / Infrared Optical Avoidance Module',
     sensorModel: 'TCRT5000 / LM393',
-    filename: 'ir.jpg',
+    viewLabel: 'Reflective Optocoupler',
     imagePath: '/media/sensors/ir.jpg',
     category: 'optical',
     categoryLabel: 'Infrared & Optical',
@@ -112,16 +106,16 @@ export const SENSOR_GALLERY_PHOTOS: GalleryPhotoItem[] = [
     aspectRatio: 'landscape',
     voltage: '3.3V – 5.0V DC',
     interfaceType: 'Digital D0 + Analog A0',
-    highlights: ['Multi-turn threshold potentiometer', 'Dual power & trigger indicator LEDs', 'Millimeter line-tracking'],
+    highlights: ['Multi-turn threshold potentiometer', 'Dual indicator LEDs', 'Millimeter line-tracking'],
     keyComponents: ['GaAs IR LED (950nm)', 'Phototransistor receiver', 'LM393 dual comparator'],
   },
   {
     id: 'photo-ir-2',
     sensorId: 'tcrt5000',
-    title: 'Infrared Optical Sensor — Perspective Angle B',
+    title: 'Infrared Optical Sensor — Perspective Angle',
     sensorName: 'TCRT5000 / Infrared Optical Avoidance Module',
     sensorModel: 'TCRT5000 / LM393',
-    filename: 'ir2.JPG',
+    viewLabel: 'Surface Mount Topology',
     imagePath: '/media/sensors/ir2.JPG',
     category: 'optical',
     categoryLabel: 'Infrared & Optical',
@@ -129,16 +123,16 @@ export const SENSOR_GALLERY_PHOTOS: GalleryPhotoItem[] = [
     aspectRatio: 'portrait',
     voltage: '3.3V – 5.0V DC',
     interfaceType: 'Digital D0 + Analog A0',
-    highlights: ['Ambient light daylight rejection', 'Adjustable sensitivity trimmer', 'High-speed switching (<2μs)'],
+    highlights: ['Daylight ambient rejection', 'Adjustable sensitivity trimmer', 'High-speed switching (<2μs)'],
     keyComponents: ['Threshold trimmer (10kΩ)', 'SMD decoupling caps', 'Status LED bank'],
   },
   {
     id: 'photo-tilt-1',
     sensorId: 'tilt-switch',
-    title: 'Angle Tilt Switch Sensor — Macro Alignment A',
+    title: 'Angle Tilt Switch Sensor — Macro Alignment',
     sensorName: 'SW-520D Ball Tilt Switch Module',
     sensorModel: 'SW-520D',
-    filename: 'angle tilt.JPG',
+    viewLabel: 'Sealed Barrel Alignment',
     imagePath: '/media/sensors/angle tilt.JPG',
     category: 'physical',
     categoryLabel: 'Physical / Tilt',
@@ -146,16 +140,16 @@ export const SENSOR_GALLERY_PHOTOS: GalleryPhotoItem[] = [
     aspectRatio: 'landscape',
     voltage: '3.3V – 5.0V DC',
     interfaceType: 'Digital Switching Signal',
-    highlights: ['Hermetically sealed gold barrel', 'Anti-oxidation contact pins', 'Vibration & orientation trigger'],
+    highlights: ['Hermetically sealed gold barrel', 'Anti-oxidation contact pins', 'Orientation trigger'],
     keyComponents: ['Metallic rolling sphere', 'Gold-plated lead frame', 'Debounce filter network'],
   },
   {
     id: 'photo-tilt-2',
     sensorId: 'tilt-switch',
-    title: 'Angle Tilt Switch Sensor — Lateral Elevation B',
+    title: 'Angle Tilt Switch Sensor — Lateral Elevation',
     sensorName: 'SW-520D Ball Tilt Switch Module',
     sensorModel: 'SW-520D',
-    filename: 'angle tilt (2).JPG',
+    viewLabel: 'Mounting Geometry',
     imagePath: '/media/sensors/angle tilt (2).JPG',
     category: 'physical',
     categoryLabel: 'Physical / Tilt',
@@ -172,7 +166,7 @@ export const SENSOR_GALLERY_PHOTOS: GalleryPhotoItem[] = [
     title: 'Linear Hall Effect Magnetic Sensor — Telemetry Focus',
     sensorName: 'Linear Hall Effect Magnetic Flux Sensor',
     sensorModel: 'KY-024 / 49E Hall',
-    filename: 'magnetuc hallineear.JPG',
+    viewLabel: 'Hall Element Focus',
     imagePath: '/media/sensors/magnetuc hallineear.JPG',
     category: 'magnetic',
     categoryLabel: 'Magnetic & Hall',
@@ -180,16 +174,16 @@ export const SENSOR_GALLERY_PHOTOS: GalleryPhotoItem[] = [
     aspectRatio: 'landscape',
     voltage: '3.3V – 5.0V DC',
     interfaceType: 'Analog AO (Linear Flux) + Digital DO',
-    highlights: ['Gauss magnetic polarity detection', 'Non-contact rotational RPM sensing', 'Linear output voltage response'],
+    highlights: ['Gauss magnetic polarity detection', 'Non-contact rotational RPM sensing', 'Linear output response'],
     keyComponents: ['49E Linear Hall element', 'Precision reference trimmer', 'LM393 Schmitt comparator'],
   },
   {
     id: 'photo-soil-1',
     sensorId: 'soil-moisture',
-    title: 'Soil Moisture Hygrometer — Dual Probe Angle A',
+    title: 'Soil Moisture Hygrometer — Dual Probe Array',
     sensorName: 'Soil Moisture & Humidity Detection Sensor',
     sensorModel: 'YL-69 / LM393',
-    filename: 'soil moisture.JPG',
+    viewLabel: 'Immersion Fork Array',
     imagePath: '/media/sensors/soil moisture.JPG',
     category: 'soil',
     categoryLabel: 'Soil Moisture',
@@ -197,16 +191,16 @@ export const SENSOR_GALLERY_PHOTOS: GalleryPhotoItem[] = [
     aspectRatio: 'landscape',
     voltage: '3.3V – 5.0V DC',
     interfaceType: 'Analog AO (Volumetric) + Digital DO',
-    highlights: ['Electrolytic corrosion resistant gold coating', 'Direct soil volumetric reading', 'Digital alarm threshold'],
+    highlights: ['Corrosion resistant gold plating', 'Direct soil volumetric reading', 'Digital alarm threshold'],
     keyComponents: ['Dual fork conductive trace', '10kΩ sensitivity potentiometer', 'Dual output terminal header'],
   },
   {
     id: 'photo-soil-2',
     sensorId: 'soil-moisture',
-    title: 'Soil Moisture Hygrometer — Probe Tip Inspection B',
+    title: 'Soil Moisture Hygrometer — Probe Tip Inspection',
     sensorName: 'Soil Moisture & Humidity Detection Sensor',
     sensorModel: 'YL-69 / LM393',
-    filename: 'soil moistture.JPG',
+    viewLabel: 'Probe Tip Geometry',
     imagePath: '/media/sensors/soil moistture.JPG',
     category: 'soil',
     categoryLabel: 'Soil Moisture',
@@ -215,15 +209,15 @@ export const SENSOR_GALLERY_PHOTOS: GalleryPhotoItem[] = [
     voltage: '3.3V – 5.0V DC',
     interfaceType: 'Analog AO + Digital DO',
     highlights: ['Substrate conductivity measurement', 'High sensitivity analog ramp', 'Greenhouse telemetry ready'],
-    keyComponents: ['Wide-surface capacitive/resistive area', 'Durable FR-4 substrate', 'Insulated trace neck'],
+    keyComponents: ['Wide-surface capacitive area', 'Durable FR-4 substrate', 'Insulated trace neck'],
   },
   {
     id: 'photo-soil-3',
     sensorId: 'soil-moisture',
-    title: 'Soil Moisture Hygrometer — Laboratory Bench Capture C',
+    title: 'Soil Moisture Hygrometer — Bench Test Rig',
     sensorName: 'Soil Moisture & Humidity Detection Sensor',
     sensorModel: 'YL-69 / LM393',
-    filename: 'soilmoisture.JPG',
+    viewLabel: 'Bench Setup Rig',
     imagePath: '/media/sensors/soilmoisture.JPG',
     category: 'soil',
     categoryLabel: 'Soil Moisture',
@@ -265,7 +259,7 @@ export const SensorPhotoGallery: React.FC = () => {
         photo.sensorName.toLowerCase().includes(q) ||
         photo.sensorModel.toLowerCase().includes(q) ||
         photo.categoryLabel.toLowerCase().includes(q) ||
-        photo.filename.toLowerCase().includes(q) ||
+        photo.viewLabel.toLowerCase().includes(q) ||
         photo.highlights.some((h) => h.toLowerCase().includes(q)) ||
         photo.keyComponents.some((c) => c.toLowerCase().includes(q));
 
@@ -273,9 +267,8 @@ export const SensorPhotoGallery: React.FC = () => {
     });
   }, [selectedCategory, searchQuery]);
 
-  // Handle opening lightbox from a specific photo in the list
+  // Handle opening lightbox
   const handleOpenLightbox = (photo: GalleryPhotoItem) => {
-    // Collect all resolved URLs in the filtered gallery
     const allUrls = filteredPhotos.map((p) => resolveMediaPath(p.imagePath));
     const targetIdx = filteredPhotos.findIndex((p) => p.id === photo.id);
     setLightboxPhotos(allUrls);
@@ -295,10 +288,10 @@ export const SensorPhotoGallery: React.FC = () => {
   };
 
   const categories: { key: CategoryFilter; label: string; count: number }[] = [
-    { key: 'all', label: 'All Photos', count: SENSOR_GALLERY_PHOTOS.length },
+    { key: 'all', label: 'All Captures', count: SENSOR_GALLERY_PHOTOS.length },
     {
       key: 'environmental',
-      label: 'Environmental (DHT11)',
+      label: 'Environmental',
       count: SENSOR_GALLERY_PHOTOS.filter((p) => p.category === 'environmental').length,
     },
     {
@@ -318,7 +311,7 @@ export const SensorPhotoGallery: React.FC = () => {
     },
     {
       key: 'magnetic',
-      label: 'Hall Magnetic Flux',
+      label: 'Hall Magnetic',
       count: SENSOR_GALLERY_PHOTOS.filter((p) => p.category === 'magnetic').length,
     },
     {
@@ -331,28 +324,27 @@ export const SensorPhotoGallery: React.FC = () => {
   return (
     <section className="sensor-gallery-section" id="gallery">
       <div className="section-container">
-        {/* Gallery Hero Header */}
+        {/* Gallery Header Card */}
         <div className="gallery-header-card">
           <div className="gallery-header-badge">
-            <span className="gallery-badge-pulse" />
-            <Camera size={14} className="badge-icon" />
-            <span>High-Definition Laboratory Photometry Archive</span>
+            <Camera size={13} className="badge-icon" />
+            <span>Hardware Bench Documentation</span>
           </div>
 
           <h2 className="section-title">
-            Hardware Bench <span className="text-gradient">Photo Gallery</span>
+            Sensor Architecture & <span className="text-gradient">Hardware Photometry</span>
           </h2>
 
           <p className="section-lead">
             High-resolution bench captures of Aariz’s physical microcontroller sensor and transducer modules.
-            Every photo highlights real PCB topography, sensor components, pinout headers, and analog comparator daughterboards.
+            Every capture highlights real PCB topography, sensor components, pinout headers, and analog comparator daughterboards.
           </p>
 
           {/* Stats Bar */}
           <div className="gallery-stats-bar">
             <div className="gallery-stat-item">
               <span className="stat-number">11</span>
-              <span className="stat-label">Uploaded Lab Captures</span>
+              <span className="stat-label">Hardware Captures</span>
             </div>
             <div className="gallery-stat-divider" />
             <div className="gallery-stat-item">
@@ -361,13 +353,13 @@ export const SensorPhotoGallery: React.FC = () => {
             </div>
             <div className="gallery-stat-divider" />
             <div className="gallery-stat-item">
-              <span className="stat-number">100%</span>
-              <span className="stat-label">Physical Bench Tested</span>
+              <span className="stat-number">22</span>
+              <span className="stat-label">Total Modules</span>
             </div>
             <div className="gallery-stat-divider" />
             <div className="gallery-stat-item">
               <span className="stat-number">HD</span>
-              <span className="stat-label">Full Lightbox Inspection</span>
+              <span className="stat-label">Distraction-Free Lightbox</span>
             </div>
           </div>
         </div>
@@ -376,16 +368,17 @@ export const SensorPhotoGallery: React.FC = () => {
         <div className="gallery-toolbar">
           {/* Search Box */}
           <div className="gallery-search-wrap">
-            <Search size={16} className="search-icon" />
+            <Search size={15} className="search-icon" />
             <input
               type="text"
-              placeholder="Search captures by sensor model, chip, or tag (e.g. DHT11, Ultrasonic, LM393, tilt, hall)..."
+              placeholder="Search by sensor model, type, or component (e.g. DHT11, Ultrasonic, LM393, Tilt, Hall)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              aria-label="Search sensor gallery photos"
+              aria-label="Search sensor gallery captures"
             />
             {searchQuery && (
               <button
+                type="button"
                 className="clear-search-btn"
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear search query"
@@ -398,30 +391,33 @@ export const SensorPhotoGallery: React.FC = () => {
           {/* View Mode Buttons */}
           <div className="gallery-view-mode-group">
             <button
+              type="button"
               className={`view-mode-btn ${layoutMode === 'grid' ? 'active' : ''}`}
               onClick={() => setLayoutMode('grid')}
-              title="Showcase Masonry Grid View"
+              title="Grid View"
               aria-label="Grid layout"
             >
-              <Grid size={15} />
+              <Grid size={14} />
               <span className="view-mode-text">Grid</span>
             </button>
             <button
+              type="button"
               className={`view-mode-btn ${layoutMode === 'cards' ? 'active' : ''}`}
               onClick={() => setLayoutMode('cards')}
-              title="Detailed Hardware Cards View"
+              title="Detailed Cards View"
               aria-label="Cards layout"
             >
-              <Columns3 size={15} />
-              <span className="view-mode-text">Detailed Cards</span>
+              <Columns3 size={14} />
+              <span className="view-mode-text">Cards</span>
             </button>
           </div>
         </div>
 
-        {/* Category Pills Row */}
+        {/* Category Filter Tabs */}
         <div className="gallery-category-pills">
           {categories.map((cat) => (
             <button
+              type="button"
               key={cat.key}
               className={`gallery-cat-pill ${selectedCategory === cat.key ? 'active' : ''}`}
               onClick={() => setSelectedCategory(cat.key)}
@@ -435,11 +431,11 @@ export const SensorPhotoGallery: React.FC = () => {
         {/* Active Filter Notice */}
         <div className="gallery-filter-status">
           <span>
-            Showing <strong>{filteredPhotos.length}</strong> of {SENSOR_GALLERY_PHOTOS.length} high-resolution captures
+            Showing <strong>{filteredPhotos.length}</strong> of {SENSOR_GALLERY_PHOTOS.length} captures
           </span>
           {searchQuery && (
             <span className="search-active-chip">
-              Filtered by "{searchQuery}"
+              Filtered by &ldquo;{searchQuery}&rdquo;
             </span>
           )}
         </div>
@@ -454,13 +450,13 @@ export const SensorPhotoGallery: React.FC = () => {
                 <motion.div
                   layout
                   key={photo.id}
-                  initial={{ opacity: 0, y: 25, scale: 0.95 }}
+                  initial={{ opacity: 0, y: 18, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9, y: 15 }}
+                  exit={{ opacity: 0, scale: 0.96, y: 12 }}
                   transition={{
-                    duration: 0.35,
-                    delay: Math.min(index * 0.045, 0.45),
-                    ease: [0.22, 1, 0.36, 1],
+                    duration: 0.28,
+                    delay: Math.min(index * 0.035, 0.35),
+                    ease: [0.16, 1, 0.3, 1],
                   }}
                   className="gallery-photo-card-wrapper"
                 >
@@ -474,11 +470,11 @@ export const SensorPhotoGallery: React.FC = () => {
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') handleOpenLightbox(photo);
                       }}
-                      title="Click to inspect in Full HD Lightbox (Zoom, Pan, Details)"
+                      title="Click to inspect in distraction-free Lightbox"
                     >
                       <img
                         src={resolvedUrl}
-                        alt={photo.title}
+                        alt={`${photo.sensorName} - ${photo.viewLabel}`}
                         loading="lazy"
                         className="gallery-main-img"
                       />
@@ -489,18 +485,18 @@ export const SensorPhotoGallery: React.FC = () => {
                       {/* Top Badges */}
                       <div className="photo-top-badges">
                         <span className="photo-model-badge">
-                          <Cpu size={12} />
+                          <Cpu size={11} />
                           <span>{photo.sensorModel}</span>
                         </span>
-                        <span className="photo-verified-badge">
-                          <ShieldCheck size={12} color="#10b981" />
-                          <span>Verified Bench</span>
+                        <span className="photo-view-badge">
+                          <span>{photo.viewLabel}</span>
                         </span>
                       </div>
 
                       {/* Hover Quick Action Buttons */}
                       <div className="photo-hover-actions">
                         <button
+                          type="button"
                           className="hover-action-btn primary"
                           onClick={(e) => {
                             e.stopPropagation();
@@ -508,23 +504,19 @@ export const SensorPhotoGallery: React.FC = () => {
                           }}
                           title="Open HD Lightbox"
                         >
-                          <ZoomIn size={15} />
-                          <span>Inspect HD</span>
+                          <ZoomIn size={14} />
+                          <span>Inspect View</span>
                         </button>
 
                         <button
+                          type="button"
                           className="hover-action-btn secondary"
                           onClick={(e) => handleOpenSensorTelemetry(photo.sensorId, e)}
-                          title="Open Sensor Specifications & Simulation"
+                          title="Open Specs & Simulation"
                         >
-                          <Sliders size={15} />
-                          <span>Telemetry</span>
+                          <Sliders size={14} />
+                          <span>Specs</span>
                         </button>
-                      </div>
-
-                      {/* Bottom Micro Tag in Grid mode */}
-                      <div className="photo-corner-tag">
-                        <span>{photo.filename}</span>
                       </div>
                     </div>
 
@@ -532,10 +524,10 @@ export const SensorPhotoGallery: React.FC = () => {
                     <div className="photo-card-content">
                       <div className="photo-card-category-row">
                         <span className="photo-cat-tag">
-                          <Tag size={11} /> {photo.categoryLabel}
+                          <Tag size={10} /> {photo.categoryLabel}
                         </span>
                         <span className="photo-voltage-tag">
-                          <Zap size={11} /> {photo.voltage}
+                          <Zap size={10} /> {photo.voltage}
                         </span>
                       </div>
 
@@ -548,7 +540,7 @@ export const SensorPhotoGallery: React.FC = () => {
 
                       <p className="photo-angle-text">{photo.angleDescription}</p>
 
-                      {/* Component Chips */}
+                      {/* Key Components */}
                       <div className="photo-components-row">
                         {photo.keyComponents.map((comp, cIdx) => (
                           <span key={`${comp}-${cIdx}`} className="component-chip">
@@ -565,11 +557,12 @@ export const SensorPhotoGallery: React.FC = () => {
 
                         <div className="card-footer-btns">
                           <button
+                            type="button"
                             className="card-telemetry-btn"
                             onClick={(e) => handleOpenSensorTelemetry(photo.sensorId, e)}
-                            title="Open verified Arduino code and live interactive simulation"
+                            title="Open verified Arduino code and interactive simulation"
                           >
-                            <Code2 size={13} />
+                            <Code2 size={12} />
                             <span>Driver & Logic</span>
                           </button>
                         </div>
@@ -585,42 +578,43 @@ export const SensorPhotoGallery: React.FC = () => {
         {/* Empty Search State */}
         {filteredPhotos.length === 0 && (
           <div className="gallery-empty-state">
-            <Search size={36} className="empty-icon" />
+            <Search size={32} className="empty-icon" />
             <h3>No Captures Found</h3>
-            <p>No photos match your current search query "{searchQuery}".</p>
+            <p>No photos match your current search query &ldquo;{searchQuery}&rdquo;.</p>
             <button
+              type="button"
               className="reset-filters-btn"
               onClick={() => {
                 setSelectedCategory('all');
                 setSearchQuery('');
               }}
             >
-              Reset Filters
+              Reset Filter
             </button>
           </div>
         )}
 
-        {/* Quick Link to Full 22-Module Sensor Hardware Lab */}
+        {/* Bottom Navigation CTA */}
         <div className="gallery-bottom-cta-banner">
           <div className="cta-banner-content">
             <div className="cta-banner-text">
               <span className="cta-badge">
-                <Sparkles size={13} /> Comprehensive Telemetry Lab
+                <Sparkles size={12} /> Comprehensive Telemetry Bench
               </span>
-              <h3>Want to explore all 22 Sensors with Circuit Drivers?</h3>
+              <h3>Explore All 22 Sensors with Circuit Drivers & Pinouts</h3>
               <p>
-                Access live sensor simulation sliders, pinout wiring guides, and verified C++ firmware drivers in the complete Hardware Bench.
+                Interactive live telemetry simulations, operating physics, pinout specifications, and verified Arduino drivers.
               </p>
             </div>
             <a href="#sensors-lab" className="cta-bench-btn">
-              <span>Enter 22-Sensor Lab</span>
-              <ArrowRight size={16} />
+              <span>View Hardware Lab</span>
+              <ArrowRight size={15} />
             </a>
           </div>
         </div>
       </div>
 
-      {/* High Definition Photo Lightbox Modal */}
+      {/* High Definition Photo Lightbox Modal (Distraction-Free) */}
       <PhotoLightbox
         isOpen={lightboxOpen}
         onClose={() => setLightboxOpen(false)}

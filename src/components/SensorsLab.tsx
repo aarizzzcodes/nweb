@@ -20,7 +20,6 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { TiltCard } from './TiltCard';
 import { SensorDetailModal } from './SensorDetailModal';
-import { SensorGuideModal } from './SensorGuideModal';
 import { PhotoLightbox } from './PhotoLightbox';
 import { SensorSchematicGraphic } from './SensorSchematicGraphic';
 import { SENSORS_DATA } from '../data/sensorsData';
@@ -31,7 +30,6 @@ export const SensorsLab: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<SensorCategory>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeSensor, setActiveSensor] = useState<SensorItem | null>(null);
-  const [guideOpen, setGuideOpen] = useState(false);
 
   // Active thumbnail index for cards with 2+ photos
   const [cardPhotoIndexes, setCardPhotoIndexes] = useState<Record<string, number>>({});
@@ -64,9 +62,7 @@ export const SensorsLab: React.FC = () => {
       sensor.model.toLowerCase().includes(q) ||
       sensor.categoryLabel.toLowerCase().includes(q) ||
       sensor.interfaceType.toLowerCase().includes(q) ||
-      sensor.summary.toLowerCase().includes(q) ||
-      (sensor.userUploadedFilename1 && sensor.userUploadedFilename1.toLowerCase().includes(q)) ||
-      (sensor.userUploadedFilename2 && sensor.userUploadedFilename2.toLowerCase().includes(q));
+      sensor.summary.toLowerCase().includes(q);
 
     return matchesCategory && matchesSearch;
   });
@@ -145,7 +141,7 @@ export const SensorsLab: React.FC = () => {
           <Search size={18} className="search-icon" />
           <input
             type="text"
-            placeholder="Search by sensor model (e.g. DHT11, Ultrasonic, Tilt, Hall, temp hum, ir2)..."
+            placeholder="Search by sensor model, type, or pinout (e.g. DHT11, Ultrasonic, Tilt, Hall)..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
@@ -267,7 +263,7 @@ export const SensorsLab: React.FC = () => {
                         onClick={(e) => toggleCardPhoto(sensor.id, totalPhotos, e)}
                         title="Click to toggle alternate angle"
                       >
-                        <FileImage size={11} /> Angle {activePhotoIdx + 1}/{totalPhotos} (Flip)
+                        <FileImage size={11} /> Angle {activePhotoIdx + 1} of {totalPhotos}
                       </button>
                     )}
 
@@ -301,7 +297,7 @@ export const SensorsLab: React.FC = () => {
                     </span>
                     {hasMultiplePhotos && (
                       <span className="chip highlight-chip">
-                        <FileImage size={12} /> {totalPhotos} Real Photos
+                        <FileImage size={12} /> {totalPhotos} Bench Views
                       </span>
                     )}
                   </div>
@@ -351,9 +347,6 @@ export const SensorsLab: React.FC = () => {
           onOpenLightbox={(photoIdx) => openLightbox(activeSensor, photoIdx)}
         />
       )}
-
-      {/* Media Architecture Guide Modal */}
-      {guideOpen && <SensorGuideModal onClose={() => setGuideOpen(false)} />}
 
       {/* Full HD Photo Lightbox / Inspector */}
       {lightboxSensor && (

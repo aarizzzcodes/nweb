@@ -2,14 +2,11 @@ import React, { useState } from 'react';
 import {
   Palette,
   Sparkles,
-  Zap,
-  Activity,
-  Compass,
   Check,
-  ChevronDown,
   X,
   Box,
-  Radio,
+  Compass,
+  Activity,
   Sun,
   Moon,
 } from 'lucide-react';
@@ -24,6 +21,7 @@ interface ThemeColorSwitcherProps {
   onSelectAnimation: (mode: BackgroundAnimationMode) => void;
   colorMode?: ColorMode;
   onSelectColorMode?: (mode: ColorMode) => void;
+  onReplayIntro?: () => void;
 }
 
 export const ThemeColorSwitcher: React.FC<ThemeColorSwitcherProps> = ({
@@ -33,79 +31,87 @@ export const ThemeColorSwitcher: React.FC<ThemeColorSwitcherProps> = ({
   onSelectAnimation,
   colorMode = 'dark',
   onSelectColorMode,
+  onReplayIntro,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const themesList = Object.values(THEMES);
 
-  const animationsList: { id: BackgroundAnimationMode; label: string; desc: string; icon: any; wow?: boolean }[] = [
+  const animationsList: { id: BackgroundAnimationMode; label: string; desc: string; icon: React.ComponentType<{ size?: number }> }[] = [
     {
       id: 'circuit',
-      label: '3D Holographic Quantum Core',
-      desc: 'Orbital gimbal rings & 3D geodesic lattice with mouse parallax',
+      label: 'Holographic Quantum Core',
+      desc: 'Orbital gimbal rings & geodesic lattice with parallax',
       icon: Box,
-      wow: true,
     },
     {
       id: 'warp',
-      label: '3D Hyper-Warp Starstream',
-      desc: 'Cosmic relativistic warp flight at speed of light',
+      label: 'Relativistic Starstream',
+      desc: 'Cosmic warp flight perspective lines',
       icon: Compass,
-      wow: true,
     },
     {
       id: 'constellation',
-      label: '3D Neural Starfield',
+      label: 'Neural Starfield',
       desc: 'Luminous particle galaxy drifting with depth fog',
       icon: Sparkles,
     },
     {
       id: 'waves',
-      label: '3D Cyber Horizon Grid',
-      desc: 'Holographic perspective grid with glowing telemetry nodes',
+      label: 'Horizon Mesh Grid',
+      desc: 'Perspective grid with reactive telemetry nodes',
       icon: Activity,
     },
   ];
 
+  const currentThemeConfig = THEMES[currentTheme];
+
   return (
     <div className="theme-switcher-container">
-      {/* Floating Toggle Pill */}
+      {/* Streamlined Unobtrusive Toggle Button */}
       <button
+        type="button"
         className="theme-switcher-toggle"
         onClick={() => setIsOpen((prev) => !prev)}
-        title="Customize Theme Colors & 3D Background Animations"
-        aria-label="Theme & Animation Switcher"
+        title="Customize Theme & 3D Atmosphere"
+        aria-label="Customize Theme & 3D Atmosphere"
+        aria-expanded={isOpen}
       >
         <span
           className="theme-indicator-dot"
-          style={{ backgroundColor: THEMES[currentTheme]?.previewColor || '#00f2fe' }}
+          style={{ backgroundColor: currentThemeConfig?.previewColor || '#38bdf8' }}
         />
-        <Palette size={16} />
-        <span className="theme-toggle-label">{THEMES[currentTheme]?.name || 'Theme'}</span>
-        <ChevronDown size={14} className={`toggle-chevron ${isOpen ? 'rotated' : ''}`} />
+        <Palette size={15} />
+        <span className="theme-toggle-label">{currentThemeConfig?.name || 'Theme'}</span>
       </button>
 
-      {/* Dropdown Customizer Panel */}
+      {/* Refined Glassmorphic Popover Modal */}
       <AnimatePresence>
         {isOpen && (
           <>
-            <div className="theme-panel-backdrop" onClick={() => setIsOpen(false)} />
+            <div
+              className="theme-panel-backdrop"
+              onClick={() => setIsOpen(false)}
+              aria-hidden="true"
+            />
             <motion.div
               className="theme-panel-modal"
-              initial={{ opacity: 0, scale: 0.95, y: -10 }}
+              initial={{ opacity: 0, scale: 0.96, y: -6 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: -10 }}
-              transition={{ duration: 0.2 }}
+              exit={{ opacity: 0, scale: 0.96, y: -6 }}
+              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
             >
+              {/* Header */}
               <div className="theme-panel-header">
                 <div className="header-left">
-                  <Palette size={18} className="panel-title-icon" />
-                  <h4>Style & 3D Atmosphere</h4>
+                  <Palette size={16} className="panel-title-icon" />
+                  <h4>Visual Atmosphere</h4>
                 </div>
                 <button
+                  type="button"
                   className="close-panel-btn"
                   onClick={() => setIsOpen(false)}
-                  aria-label="Close theme panel"
+                  aria-label="Close settings"
                 >
                   <X size={16} />
                 </button>
@@ -114,23 +120,23 @@ export const ThemeColorSwitcher: React.FC<ThemeColorSwitcherProps> = ({
               {/* Atmosphere Mode: Dark vs Light */}
               {onSelectColorMode && (
                 <div className="theme-section">
-                  <label className="theme-section-label">Atmosphere Mode</label>
+                  <span className="theme-section-label">Atmosphere</span>
                   <div className="color-mode-toggle-grid">
                     <button
+                      type="button"
                       className={`color-mode-pill ${colorMode === 'dark' ? 'active' : ''}`}
                       onClick={() => onSelectColorMode('dark')}
-                      type="button"
                     >
-                      <Moon size={15} />
+                      <Moon size={14} />
                       <span>Dark Obsidian</span>
                       {colorMode === 'dark' && <Check size={12} className="check-icon" />}
                     </button>
                     <button
+                      type="button"
                       className={`color-mode-pill ${colorMode === 'light' ? 'active' : ''}`}
                       onClick={() => onSelectColorMode('light')}
-                      type="button"
                     >
-                      <Sun size={15} />
+                      <Sun size={14} />
                       <span>Light Platinum</span>
                       {colorMode === 'light' && <Check size={12} className="check-icon" />}
                     </button>
@@ -140,12 +146,13 @@ export const ThemeColorSwitcher: React.FC<ThemeColorSwitcherProps> = ({
 
               {/* Theme Colors Grid */}
               <div className="theme-section">
-                <label className="theme-section-label">Theme Color Accent</label>
+                <span className="theme-section-label">Accent Palette</span>
                 <div className="themes-palette-grid">
                   {themesList.map((t) => {
                     const isSelected = t.id === currentTheme;
                     return (
                       <button
+                        type="button"
                         key={t.id}
                         className={`theme-option-card ${isSelected ? 'selected' : ''}`}
                         onClick={() => onSelectTheme(t.id)}
@@ -154,58 +161,61 @@ export const ThemeColorSwitcher: React.FC<ThemeColorSwitcherProps> = ({
                           className="swatch-circle"
                           style={{
                             background: `linear-gradient(135deg, ${t.accentCyan}, ${t.accentViolet})`,
-                            boxShadow: isSelected ? `0 0 14px ${t.previewColor}` : 'none',
                           }}
                         >
-                          {isSelected && <Check size={12} color="#07090e" strokeWidth={3} />}
+                          {isSelected && <Check size={11} color="#07090e" strokeWidth={3} />}
                         </span>
-                        <div className="theme-text">
-                          <span className="theme-name">{t.name}</span>
-                        </div>
+                        <span className="theme-name">{t.name}</span>
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Background Animations Selector */}
+              {/* 3D Background Atmosphere */}
               <div className="theme-section">
-                <div className="section-label-row">
-                  <label className="theme-section-label">3D Background Animation (Wow Factor)</label>
-                  <span className="gpu-badge">GPU Accelerated</span>
-                </div>
+                <span className="theme-section-label">3D WebGL Space</span>
                 <div className="animation-options-list">
                   {animationsList.map((anim) => {
                     const isSelected = anim.id === currentAnimation;
                     const IconComponent = anim.icon;
                     return (
                       <button
+                        type="button"
                         key={anim.id}
                         className={`anim-option-row ${isSelected ? 'selected' : ''}`}
                         onClick={() => onSelectAnimation(anim.id)}
                       >
                         <div className="anim-icon-box">
-                          <IconComponent size={16} />
+                          <IconComponent size={14} />
                         </div>
                         <div className="anim-info">
-                          <div className="anim-title-line">
-                            <span className="anim-label">{anim.label}</span>
-                            {anim.wow && <span className="wow-badge">WOW FX</span>}
-                          </div>
+                          <span className="anim-label">{anim.label}</span>
                           <span className="anim-desc">{anim.desc}</span>
                         </div>
-                        {isSelected && <Check size={16} className="anim-check" />}
+                        {isSelected && <Check size={14} className="anim-check" />}
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Footer */}
-              <div className="theme-panel-footer-note">
-                <Radio size={13} color="var(--accent-cyan)" />
-                <span>Responsive to mouse velocity & real-time telemetry</span>
-              </div>
+              {/* Replay Fullscreen Intro Sequence if available */}
+              {onReplayIntro && (
+                <div className="theme-panel-footer-action">
+                  <button
+                    type="button"
+                    className="replay-intro-action-btn"
+                    onClick={() => {
+                      setIsOpen(false);
+                      onReplayIntro();
+                    }}
+                  >
+                    <Sparkles size={14} />
+                    <span>Replay Intro Sequence</span>
+                  </button>
+                </div>
+              )}
             </motion.div>
           </>
         )}
@@ -213,3 +223,5 @@ export const ThemeColorSwitcher: React.FC<ThemeColorSwitcherProps> = ({
     </div>
   );
 };
+
+export default ThemeColorSwitcher;

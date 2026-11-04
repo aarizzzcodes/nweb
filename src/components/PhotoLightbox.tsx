@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, ZoomIn, ZoomOut, RotateCcw, Maximize2, ShieldCheck, ChevronLeft, ChevronRight, FileImage } from 'lucide-react';
+import { X, ZoomIn, ZoomOut, RotateCcw, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface PhotoLightboxProps {
@@ -21,18 +21,20 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
 }) => {
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [zoomLevel, setZoomLevel] = useState(1);
+  const [imageLoaded, setImageLoaded] = useState(false);
 
   useEffect(() => {
     setCurrentIndex(initialIndex);
     setZoomLevel(1);
+    setImageLoaded(false);
   }, [initialIndex, isOpen]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isOpen) return;
       if (e.key === 'Escape') onClose();
-      if (e.key === 'ArrowRight') handleNext();
-      if (e.key === 'ArrowLeft') handlePrev();
+      if (e.key === 'ArrowRight' && photos.length > 1) handleNext();
+      if (e.key === 'ArrowLeft' && photos.length > 1) handlePrev();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -41,124 +43,195 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
   if (!isOpen || photos.length === 0) return null;
 
   const currentPhoto = photos[currentIndex];
-  const filename = currentPhoto.split('/').pop() || currentPhoto;
 
   const handleNext = () => {
     setCurrentIndex((prev) => (prev + 1) % photos.length);
     setZoomLevel(1);
+    setImageLoaded(false);
   };
 
   const handlePrev = () => {
     setCurrentIndex((prev) => (prev === 0 ? photos.length - 1 : prev - 1));
     setZoomLevel(1);
+    setImageLoaded(false);
   };
 
-  const zoomIn = () => setZoomLevel((z) => Math.min(z + 0.35, 3.0));
-  const zoomOut = () => setZoomLevel((z) => Math.max(z - 0.35, 0.65));
-  const resetZoom = () => setZoomLevel(1);
+  const zoomIn = (e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
+    setZoomLevel((z) => Math.min(z + 0.35, 2.5));
+  };
+
+  const zoomOut = (e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
+    setZoomLevel((z) => Math.max(z - 0.35, 0.75));
+  };
+
+  const resetZoom = (e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
+    setZoomLevel(1);
+  };
+
+  const toggleZoom = () => {
+    setZoomLevel((prev) => (prev === 1 ? 1.7 : 1));
+  };
 
   return (
     <AnimatePresence>
-      <div className="photo-lightbox-backdrop" onClick={onClose}>
+      <div
+        className="photo-lightbox-backdrop"
+        onClick={onClose}
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${sensorName} inspection view`}
+      >
         <motion.div
           className="photo-lightbox-modal"
-          initial={{ opacity: 0, scale: 0.94 }}
+          initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.94 }}
-          transition={{ duration: 0.25 }}
+          exit={{ opacity: 0, scale: 0.96 }}
+          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
           onClick={(e) => e.stopPropagation()}
         >
-          {/* Header Bar */}
+          {/* Streamlined Minimalist Top Header Bar */}
           <div className="photo-lightbox-header">
             <div className="photo-lightbox-title-area">
-              <span className="photo-badge">
-                <ShieldCheck size={14} color="#10b981" /> Verified Hardware Archive
-              </span>
-              <h3>
-                {sensorName} <span className="model-chip">{sensorModel}</span>
-              </h3>
-              <p className="photo-filename-label">
-                <FileImage size={13} /> Hardware Inspection • Angle {currentIndex + 1} of {photos.length}
-              </p>
+              <div className="lightbox-headline-row">
+                <h3 className="lightbox-sensor-title">{sensorName}</h3>
+                {sensorModel && (
+                  <span className="lightbox-model-chip">{sensorModel}</span>
+                )}
+              </div>
+              {photos.length > 1 && (
+                <div className="lightbox-index-indicator">
+                  <span>Capture</span>
+                  <span className="index-counter">
+                    {String(currentIndex + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}
+                  </span>
+                </div>
+              )}
             </div>
 
-            {/* Toolbar Controls */}
+            {/* Subtle Top-Right Utility Dock & Minimal Close */}
             <div className="photo-lightbox-actions">
-              <div className="zoom-controls-group">
-                <button className="lightbox-tool-btn" onClick={zoomOut} title="Zoom out">
-                  <ZoomOut size={16} />
+              <div className="lightbox-utility-dock">
+                <button
+                  type="button"
+                  className="dock-tool-btn"
+                  onClick={zoomOut}
+                  title="Zoom Out"
+                  aria-label="Zoom out"
+                >
+                  <ZoomOut size={15} />
                 </button>
-                <span className="zoom-level-text">{Math.round(zoomLevel * 100)}%</span>
-                <button className="lightbox-tool-btn" onClick={zoomIn} title="Zoom in">
-                  <ZoomIn size={16} />
+                <button
+                  type="button"
+                  className="dock-tool-btn zoom-level-btn"
+                  onClick={resetZoom}
+                  title="Reset Zoom to 100%"
+                  aria-label="Reset zoom"
+                >
+                  <span>{Math.round(zoomLevel * 100)}%</span>
                 </button>
-                <button className="lightbox-tool-btn" onClick={resetZoom} title="Reset zoom">
-                  <RotateCcw size={15} />
+                <button
+                  type="button"
+                  className="dock-tool-btn"
+                  onClick={zoomIn}
+                  title="Zoom In"
+                  aria-label="Zoom in"
+                >
+                  <ZoomIn size={15} />
                 </button>
               </div>
 
-              <button className="lightbox-close-btn" onClick={onClose} title="Close inspector (Esc)">
-                <X size={20} />
+              <button
+                type="button"
+                className="lightbox-close-minimal"
+                onClick={onClose}
+                title="Close Lightbox (Esc)"
+                aria-label="Close lightbox"
+              >
+                <X size={18} />
               </button>
             </div>
           </div>
 
-          {/* Photo Display Viewport */}
+          {/* Dedicated Primary Viewport - Distraction Free */}
           <div className="photo-lightbox-viewport">
+            {/* Subtle Loading Shimmer until image is ready */}
+            {!imageLoaded && (
+              <div className="lightbox-image-skeleton" aria-hidden="true" />
+            )}
+
             <motion.img
               key={currentPhoto}
               src={currentPhoto}
-              alt={`${sensorName} hardware capture`}
-              className="photo-lightbox-img"
+              alt={`${sensorName} - Hardware detail`}
+              className={`photo-lightbox-img ${imageLoaded ? 'loaded' : 'loading'}`}
+              onLoad={() => setImageLoaded(true)}
               style={{
                 transform: `scale(${zoomLevel})`,
-                transition: 'transform 0.2s cubic-bezier(0.2, 0, 0, 1)',
+                transition: 'transform 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
                 cursor: zoomLevel > 1 ? 'grab' : 'zoom-in',
               }}
-              onClick={() => {
-                if (zoomLevel === 1) zoomIn();
-                else resetZoom();
-              }}
+              onClick={toggleZoom}
+              draggable={false}
             />
 
-            {/* Previous / Next Navigation Arrows */}
+            {/* Smooth Floating Chevron Arrows (Desktop Navigation >= 768px) */}
             {photos.length > 1 && (
               <>
-                <button className="lightbox-nav-arrow left" onClick={handlePrev} title="Previous photo">
-                  <ChevronLeft size={28} />
+                <button
+                  type="button"
+                  className="lightbox-nav-pill left desktop-nav-arrow"
+                  onClick={handlePrev}
+                  title="Previous capture (Left Arrow)"
+                  aria-label="Previous capture"
+                >
+                  <ChevronLeft size={22} />
                 </button>
-                <button className="lightbox-nav-arrow right" onClick={handleNext} title="Next photo">
-                  <ChevronRight size={28} />
+                <button
+                  type="button"
+                  className="lightbox-nav-pill right desktop-nav-arrow"
+                  onClick={handleNext}
+                  title="Next capture (Right Arrow)"
+                  aria-label="Next capture"
+                >
+                  <ChevronRight size={22} />
                 </button>
               </>
             )}
-          </div>
 
-          {/* Footer Gallery Selector */}
-          {photos.length > 1 && (
-            <div className="photo-lightbox-footer">
-              <div className="photo-thumbs-strip">
-                {photos.map((p, idx) => {
-                  const thumbName = decodeURIComponent(p.split('/').pop() || `Photo ${idx + 1}`);
-                  return (
-                    <button
-                      key={`${p}-${idx}`}
-                      className={`lightbox-thumb-btn ${idx === currentIndex ? 'active' : ''}`}
-                      onClick={() => {
-                        setCurrentIndex(idx);
-                        setZoomLevel(1);
-                      }}
-                    >
-                      <img src={p} alt={`Thumbnail ${idx + 1}`} />
-                      <span>{thumbName}</span>
-                    </button>
-                  );
-                })}
+            {/* Compact Floating Bottom Pill for Mobile (< 768px): [‹ Prev] [02 / 11] [Next ›] */}
+            {photos.length > 1 && (
+              <div className="lightbox-mobile-nav-pill" role="group" aria-label="Photo navigation controls">
+                <button
+                  type="button"
+                  className="mobile-pill-btn prev"
+                  onClick={handlePrev}
+                  aria-label="Previous capture"
+                >
+                  <ChevronLeft size={16} />
+                  <span>Prev</span>
+                </button>
+                <span className="mobile-pill-counter">
+                  {String(currentIndex + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}
+                </span>
+                <button
+                  type="button"
+                  className="mobile-pill-btn next"
+                  onClick={handleNext}
+                  aria-label="Next capture"
+                >
+                  <span>Next</span>
+                  <ChevronRight size={16} />
+                </button>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </motion.div>
       </div>
     </AnimatePresence>
   );
 };
+
+export default PhotoLightbox;
