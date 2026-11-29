@@ -18,6 +18,7 @@ import { BackgroundAnimationMode, ThemeId, ColorMode } from './types';
 import { SectionDivider } from './components/SectionDivider';
 import { SensorPhotoGallery } from './components/SensorPhotoGallery';
 import { SensorsLab } from './components/SensorsLab';
+import { HardwareTeardowns } from './components/HardwareTeardowns';
 
 const THEME_STORAGE_KEY = 'aariz_portfolio_theme';
 const ANIM_STORAGE_KEY = 'aariz_portfolio_animation';
@@ -188,6 +189,8 @@ export const App: React.FC = () => {
         <Skills />
         <SectionDivider />
         <Projects />
+        <SectionDivider />
+        <HardwareTeardowns />
         <SectionDivider />
         <SensorPhotoGallery />
         <SectionDivider />

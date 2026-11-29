@@ -7,8 +7,10 @@ export interface Project {
   title: string;
   description: string;
   tags: string[];
-  githubUrl: string;
-  demoUrl: string;
+  githubUrl?: string;
+  demoUrl?: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 export type SensorCategory =
