@@ -41,7 +41,8 @@
   <script>
     (function () {
       var isGitHubPages = window.location.hostname.endsWith('github.io');
-      if (!isGitHubPages) return;
+      var hasRawTsxEntry = !!document.querySelector('script[src*="/src/main.tsx"]');
+      if (!isGitHubPages || !hasRawTsxEntry) return;
 
       setTimeout(function () {
         var root = document.getElementById('root');
