@@ -9,9 +9,9 @@
   <meta property="og:description" content="Portfolio of Aariz — Full-Stack Engineer, IoT & Systems Developer." />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="./assets/favicon.png" />
-  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
-  <link rel="apple-touch-icon" href="./assets/favicon.png" />
+  <link rel="icon" type="image/png" href="./assets/favicon-DGDn9UO3.png" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon-D-9uG3sN.svg" />
+  <link rel="apple-touch-icon" href="./assets/favicon-DGDn9UO3.png" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,8 +28,8 @@
       }
     })();
   </script>
-  <script type="module" crossorigin src="./assets/index.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index.css">
+  <script type="module" crossorigin src="./assets/index-Bcp9ZUYc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-xGA5XKAk.css">
 </head>
 <body>
   <div id="root"></div>
@@ -42,7 +42,8 @@
   <script>
     (function () {
       var isGitHubPages = window.location.hostname.endsWith('github.io');
-      if (!isGitHubPages) return;
+      var hasRawTsxEntry = !!document.querySelector('script[src*="/src/main.tsx"]');
+      if (!isGitHubPages || !hasRawTsxEntry) return;
 
       setTimeout(function () {
         var root = document.getElementById('root');
