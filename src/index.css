@@ -6294,6 +6294,179 @@ html[data-color-mode="light"] .teardown-mobile-spec-copy span {
   }
 }
 
+/* Diagnostic Role Note & Label Terms Explained Glossary */
+.teardown-diagnostic-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.55rem 0.72rem;
+  border-radius: 10px;
+  background: rgba(0, 242, 254, 0.05);
+  border: 1px solid rgba(0, 242, 254, 0.16);
+  font-size: 0.78rem;
+  line-height: 1.48;
+  color: var(--text-muted);
+}
+
+.teardown-diagnostic-icon {
+  color: var(--accent-cyan);
+  flex-shrink: 0;
+  margin-top: 0.16rem;
+}
+
+.teardown-diagnostic-row strong {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.teardown-glossary-wrap {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 0.72rem;
+}
+
+.teardown-glossary-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.52rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.teardown-glossary-toggle:hover,
+.teardown-glossary-toggle.is-open {
+  border-color: var(--accent-cyan);
+  background: rgba(0, 242, 254, 0.07);
+  color: var(--accent-cyan);
+}
+
+.teardown-glossary-toggle-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.teardown-glossary-chevron {
+  transition: transform 0.22s ease;
+}
+
+.teardown-glossary-toggle.is-open .teardown-glossary-chevron {
+  transform: rotate(180deg);
+}
+
+.teardown-glossary-list {
+  margin: 0.65rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.55rem;
+  overflow: hidden;
+}
+
+.teardown-glossary-list.is-modal-glossary {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.teardown-glossary-item {
+  padding: 0.62rem 0.78rem;
+  border-radius: 10px;
+  background: rgba(7, 11, 20, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.teardown-glossary-term {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  margin: 0 0 0.22rem;
+  letter-spacing: 0.02em;
+}
+
+.teardown-glossary-def {
+  margin: 0;
+  font-size: 0.79rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.teardown-modal-glossary {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.teardown-modal-glossary-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-cyan);
+}
+
+/* Light Mode Overrides for Glossary & Diagnostic Row */
+html[data-color-mode="light"] .teardown-diagnostic-row {
+  background: rgba(2, 132, 199, 0.06);
+  border-color: rgba(2, 132, 199, 0.2);
+  color: #334155;
+}
+
+html[data-color-mode="light"] .teardown-diagnostic-row strong {
+  color: #0f172a;
+}
+
+html[data-color-mode="light"] .teardown-glossary-wrap {
+  border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-color-mode="light"] .teardown-glossary-toggle {
+  background: rgba(15, 23, 42, 0.035);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+html[data-color-mode="light"] .teardown-glossary-toggle:hover,
+html[data-color-mode="light"] .teardown-glossary-toggle.is-open {
+  border-color: var(--accent-cyan);
+  background: rgba(2, 132, 199, 0.09);
+  color: var(--accent-cyan);
+}
+
+html[data-color-mode="light"] .teardown-glossary-item {
+  background: rgba(15, 23, 42, 0.03);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-color-mode="light"] .teardown-glossary-def {
+  color: #475569;
+}
+
+@media (max-width: 767px) {
+  .teardown-glossary-list.is-modal-glossary {
+    grid-template-columns: 1fr;
+  }
+
+  .teardown-glossary-toggle {
+    min-height: 44px;
+  }
+}
+
+
 
 
 

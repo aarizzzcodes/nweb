@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Eye, Crosshair, Maximize2, X, Cpu } from 'lucide-react';
+import { Eye, Crosshair, Maximize2, X, Cpu, BookOpen, ChevronDown, Wrench } from 'lucide-react';
 import { ScrollReveal } from './ScrollReveal';
 import { HARDWARE_TEARDOWNS, TeardownItem, TeardownPin } from '../data/teardownsData';
 import { resolveMediaPath } from '../utils/media';
@@ -228,6 +228,7 @@ const TeardownCard: React.FC<TeardownCardProps> = ({
 }) => {
   const [showAll, setShowAll] = useState(false);
   const [activePinId, setActivePinId] = useState<string | null>(null);
+  const [showTerms, setShowTerms] = useState(false);
 
   const handleToggleMode = () => {
     setShowAll((prev) => {
@@ -291,9 +292,18 @@ const TeardownCard: React.FC<TeardownCardProps> = ({
         onSelectPin={setActivePinId}
       />
 
-      {/* Interactive Quick-Inspect Component Bar + Mobile Show-All Deck */}
+      {/* Interactive Quick-Inspect Component Bar + Terminology Explainer */}
       <div className="teardown-card-footer">
         <p className="teardown-card-subtitle">{item.subtitle}</p>
+
+        {item.diagnosticNote && (
+          <div className="teardown-diagnostic-row">
+            <Wrench size={13} className="teardown-diagnostic-icon" aria-hidden="true" />
+            <span>
+              <strong>Diagnostic Role:</strong> {item.diagnosticNote}
+            </span>
+          </div>
+        )}
 
         <div className="teardown-parts-strip" role="list" aria-label={`${item.deviceName} core components`}>
           {item.pins.map((pin) => {
@@ -339,6 +349,43 @@ const TeardownCard: React.FC<TeardownCardProps> = ({
             })}
           </div>
         )}
+
+        {/* Expandable Label Terminology Explainer */}
+        {item.glossary.length > 0 && (
+          <div className="teardown-glossary-wrap">
+            <button
+              type="button"
+              className={`teardown-glossary-toggle ${showTerms ? 'is-open' : ''}`}
+              onClick={() => setShowTerms((prev) => !prev)}
+              aria-expanded={showTerms}
+            >
+              <span className="teardown-glossary-toggle-left">
+                <BookOpen size={14} aria-hidden="true" />
+                <span>Label Terms Explained ({item.glossary.length})</span>
+              </span>
+              <ChevronDown size={15} className="teardown-glossary-chevron" aria-hidden="true" />
+            </button>
+
+            <AnimatePresence initial={false}>
+              {showTerms && (
+                <motion.dl
+                  className="teardown-glossary-list"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] as const }}
+                >
+                  {item.glossary.map((entry) => (
+                    <div key={entry.term} className="teardown-glossary-item">
+                      <dt className="teardown-glossary-term">{entry.term}</dt>
+                      <dd className="teardown-glossary-def">{entry.definition}</dd>
+                    </div>
+                  ))}
+                </motion.dl>
+              )}
+            </AnimatePresence>
+          </div>
+        )}
       </div>
     </motion.article>
   );
@@ -371,7 +418,7 @@ export const HardwareTeardowns: React.FC = () => {
         <span className="section-tag">Reverse Engineering &amp; Disassembly</span>
         <h2 className="section-title">Hardware Teardowns</h2>
         <p className="teardowns-lead">
-          Hands-on teardowns of everyday electronics mapped down to their core functional silicon and mechanisms. Hover or tap any pulsing beacon to trace how each internal component works.
+          Hands-on teardowns of real consumer hardware mapped down to their core functional silicon, power stages, and mechanisms. Hover or tap any pulsing beacon to trace how each component works, or open Label Terms Explained for plain-English definitions.
         </p>
       </ScrollReveal>
 
@@ -451,6 +498,23 @@ export const HardwareTeardowns: React.FC = () => {
                     onSelectPin={setModalActivePin}
                     isModal
                   />
+
+                  {expandedState.item.glossary.length > 0 && (
+                    <div className="teardown-modal-glossary">
+                      <div className="teardown-modal-glossary-heading">
+                        <BookOpen size={14} aria-hidden="true" />
+                        <span>Label Terms Explained</span>
+                      </div>
+                      <dl className="teardown-glossary-list is-modal-glossary">
+                        {expandedState.item.glossary.map((entry) => (
+                          <div key={entry.term} className="teardown-glossary-item">
+                            <dt className="teardown-glossary-term">{entry.term}</dt>
+                            <dd className="teardown-glossary-def">{entry.definition}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                  )}
                 </div>
               </div>
             </motion.div>
