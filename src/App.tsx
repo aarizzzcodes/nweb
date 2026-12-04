@@ -1,128 +1,207 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { PixelPreloader } from './components/PixelPreloader';
-import { Header } from './components/Header';
-import { HeroSection } from './components/HeroSection';
-import { WorkShowcase } from './components/WorkShowcase';
-import { OdometerSection } from './components/OdometerSection';
-import { AboutSection } from './components/AboutSection';
-import { MarqueeSection } from './components/MarqueeSection';
-import { ServicesSection } from './components/ServicesSection';
-import { FooterSection } from './components/FooterSection';
-import { CaseStudyModal } from './components/CaseStudyModal';
-import { ContactDrawer } from './components/ContactDrawer';
+import React, { useState, useCallback, useRef, useEffect } from 'react';
+import { CustomCursor } from './components/CustomCursor';
+import { ThreeBackground } from './components/ThreeBackground';
+import { Navbar } from './components/Navbar';
+import { Hero } from './components/Hero';
+import { About } from './components/About';
+import { Skills } from './components/Skills';
+import { Projects } from './components/Projects';
+import { Timeline } from './components/Timeline';
+import { Contact } from './components/Contact';
+import { Footer } from './components/Footer';
+import { Toast } from './components/Toast';
+import { FloatingBackToTop } from './components/FloatingBackToTop';
+import { IntroSequence } from './components/IntroSequence';
 import { useLenisScroll } from './hooks/useLenisScroll';
-import { PROJECTS_DATA } from './data/portfolioData';
-import { ProjectCaseStudy, ThemeMode } from './types';
-import { soundEngine } from './utils/sound';
+import { THEMES, applyThemeToCSS } from './utils/theme';
+import { BackgroundAnimationMode, ThemeId, ColorMode } from './types';
+import { SectionDivider } from './components/SectionDivider';
+import { SensorPhotoGallery } from './components/SensorPhotoGallery';
+import { SensorsLab } from './components/SensorsLab';
+import { HardwareTeardowns } from './components/HardwareTeardowns';
 
-const THEME_STORAGE_KEY = 'aariz_pixel_theme';
+const THEME_STORAGE_KEY = 'aariz_portfolio_theme';
+const ANIM_STORAGE_KEY = 'aariz_portfolio_animation';
+const COLOR_MODE_STORAGE_KEY = 'aariz_portfolio_color_mode';
 
 export const App: React.FC = () => {
   useLenisScroll();
 
-  const [theme, setTheme] = useState<ThemeMode>(() => {
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const toastTimeoutRef = useRef<number | null>(null);
+
+  // Fullscreen Typewriter Intro Sequence State
+  const [showIntro, setShowIntro] = useState(true);
+  const [introFinished, setIntroFinished] = useState(false);
+
+  // Theme selection state with localStorage memory
+  const [currentTheme, setCurrentTheme] = useState<ThemeId>(() => {
     try {
-      const saved = localStorage.getItem(THEME_STORAGE_KEY);
-      return saved === 'dark' ? 'dark' : 'light';
+      const saved = localStorage.getItem(THEME_STORAGE_KEY) as ThemeId;
+      return saved && THEMES[saved] ? saved : 'cyan';
     } catch {
-      return 'light';
+      return 'cyan';
     }
   });
 
-  const [soundEnabled, setSoundEnabled] = useState(false);
-  const [activeProject, setActiveProject] = useState<ProjectCaseStudy | null>(null);
-  const [contactOpen, setContactOpen] = useState(false);
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
+  // Dark vs Light color mode state with localStorage memory
+  const [colorMode, setColorMode] = useState<ColorMode>(() => {
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {}
-  }, [theme]);
-
-  const handleToggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const next: ThemeMode = prev === 'light' ? 'dark' : 'light';
-      soundEngine.toggleTheme(next === 'dark');
-      return next;
-    });
-  }, []);
-
-  const handleToggleSound = useCallback(() => {
-    setSoundEnabled((prev) => {
-      const next = !prev;
-      soundEngine.setEnabled(next);
-      if (next) {
-        soundEngine.click();
-      }
-      return next;
-    });
-  }, []);
-
-  const handleOpenContact = useCallback(() => {
-    soundEngine.modalOpen();
-    setContactOpen(true);
-  }, []);
-
-  const handleSelectProjectById = useCallback((projectId: string) => {
-    const found = PROJECTS_DATA.find((p) => p.id === projectId);
-    if (found) {
-      soundEngine.modalOpen();
-      setActiveProject(found);
+      const saved = localStorage.getItem(COLOR_MODE_STORAGE_KEY) as ColorMode;
+      return saved === 'light' || saved === 'dark' ? saved : 'dark';
+    } catch {
+      return 'dark';
     }
+  });
+
+  // Background animation mode state with localStorage memory
+  const [currentAnimation, setCurrentAnimation] = useState<BackgroundAnimationMode>(() => {
+    try {
+      const saved = localStorage.getItem(ANIM_STORAGE_KEY) as BackgroundAnimationMode;
+      return saved || 'circuit';
+    } catch {
+      return 'circuit';
+    }
+  });
+
+  // Sync theme variables and color mode into root CSS
+  useEffect(() => {
+    applyThemeToCSS(THEMES[currentTheme], colorMode);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, currentTheme);
+    } catch {}
+  }, [currentTheme, colorMode]);
+
+  // Sync color mode to localStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem(COLOR_MODE_STORAGE_KEY, colorMode);
+    } catch {}
+  }, [colorMode]);
+
+  // Sync animation mode to localStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem(ANIM_STORAGE_KEY, currentAnimation);
+    } catch {}
+  }, [currentAnimation]);
+
+  const showToast = useCallback((msg: string) => {
+    if (toastTimeoutRef.current) {
+      clearTimeout(toastTimeoutRef.current);
+    }
+    setToastMessage(msg);
+    toastTimeoutRef.current = window.setTimeout(() => {
+      setToastMessage(null);
+    }, 3500);
   }, []);
+
+  const handleCopyEmail = useCallback(
+    (email: string) => {
+      navigator.clipboard
+        .writeText(email)
+        .then(() => {
+          showToast("✓ Aariz's email copied to clipboard!");
+        })
+        .catch(() => {
+          showToast(`✓ Aariz's email: ${email}`);
+        });
+    },
+    [showToast]
+  );
+
+  const handleIntroComplete = useCallback(() => {
+    setIntroFinished(true);
+  }, []);
+
+  const handleReplayIntro = useCallback(() => {
+    setIntroFinished(false);
+    setShowIntro(false);
+    setTimeout(() => {
+      setShowIntro(true);
+    }, 50);
+  }, []);
+
+  const handleToggleColorMode = useCallback(() => {
+    setColorMode((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      showToast(`Switched to ${next === 'dark' ? 'Dark Obsidian' : 'Light Platinum'} mode`);
+      return next;
+    });
+  }, [showToast]);
+
+  const handleSelectColorMode = useCallback(
+    (mode: ColorMode) => {
+      setColorMode(mode);
+      showToast(`Switched to ${mode === 'dark' ? 'Dark Obsidian' : 'Light Platinum'} mode`);
+    },
+    [showToast]
+  );
+
+  const activeTheme = THEMES[currentTheme];
+  const activeThemeColors = activeTheme[colorMode] || activeTheme.dark;
 
   return (
     <>
-      {/* 1. Fast 0.7s Non-Blocking Pixel Entry Preloader */}
-      <PixelPreloader />
+      {showIntro && <IntroSequence onComplete={handleIntroComplete} />}
 
-      {/* 2. Sticky Minimal Header */}
-      <Header
-        theme={theme}
-        onToggleTheme={handleToggleTheme}
-        soundEnabled={soundEnabled}
-        onToggleSound={handleToggleSound}
-        onOpenContact={handleOpenContact}
-        onSelectProject={handleSelectProjectById}
+      <CustomCursor />
+
+      <ThreeBackground
+        mode={currentAnimation}
+        theme={activeTheme}
+        colorMode={colorMode}
       />
 
-      {/* Main Editorial Landmarks */}
+      <Navbar
+        currentTheme={currentTheme}
+        onSelectTheme={(t) => {
+          setCurrentTheme(t);
+          showToast(`Switched theme to ${THEMES[t].name}`);
+        }}
+        currentAnimation={currentAnimation}
+        onSelectAnimation={(a) => {
+          setCurrentAnimation(a);
+          showToast(`3D Background: ${a}`);
+        }}
+        onReplayIntro={handleReplayIntro}
+        colorMode={colorMode}
+        onToggleColorMode={handleToggleColorMode}
+        onSelectColorMode={handleSelectColorMode}
+      />
+
       <main>
-        {/* 3. Hero Section with Interactive Canvas Pixel Grid */}
-        <HeroSection theme={theme} onOpenContact={handleOpenContact} />
-
-        {/* 4. Featured Work Showcase */}
-        <WorkShowcase onOpenCaseStudy={setActiveProject} />
-
-        {/* 5. Mechanical Odometer Year Counter & Tech Strip */}
-        <OdometerSection />
-
-        {/* 6. Asymmetric About / Bio Split with Parallax Frame */}
-        <AboutSection />
-
-        {/* 7. Infinite Horizontal Marquee */}
-        <MarqueeSection />
-
-        {/* 8. Capabilities / Services Interactive Rows */}
-        <ServicesSection />
+        <Hero
+          onCopyEmail={handleCopyEmail}
+          introFinished={introFinished}
+          colorMode={colorMode}
+          themeColors={activeThemeColors}
+        />
+        <SectionDivider />
+        <About />
+        <SectionDivider />
+        <Skills />
+        <SectionDivider />
+        <Projects />
+        <SectionDivider />
+        <HardwareTeardowns />
+        <SectionDivider />
+        <SensorPhotoGallery />
+        <SectionDivider />
+        <section id="sensors-lab" className="section-container" style={{ padding: '0 1rem' }}>
+          <SensorsLab />
+        </section>
+        <SectionDivider />
+        <Timeline />
+        <SectionDivider />
+        <Contact onShowToast={showToast} />
       </main>
 
-      {/* 9. Editorial Footer */}
-      <FooterSection onOpenContact={handleOpenContact} />
+      <Footer />
 
-      {/* Case Study Slide-Over Drawer (with Interactive Hardware Teardowns & Sensor Gallery) */}
-      <CaseStudyModal
-        project={activeProject}
-        onClose={() => setActiveProject(null)}
-        onOpenContact={handleOpenContact}
-      />
+      <FloatingBackToTop />
 
-      {/* Slide-Over Contact Drawer + Playable 16x16 Pixel-Art Canvas */}
-      <ContactDrawer
-        open={contactOpen}
-        onClose={() => setContactOpen(false)}
-      />
+      <Toast message={toastMessage} />
     </>
   );
 };
