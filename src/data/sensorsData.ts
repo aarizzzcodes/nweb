@@ -45,7 +45,11 @@ void loop() {
     recommendedPhoto2: '/media/sensors/dht11-2.jpg',
     userUploadedFilename1: 'temp hum.JPG',
     userUploadedFilename2: 'temp hu.JPG',
-    photos: ['/media/sensors/temp hum.JPG', '/media/sensors/temp hu.JPG'],
+    photos: [
+      '/media/sensors/temp hum.JPG',
+      '/media/sensors/temp hu.JPG',
+      './assets/aistudio/1b9e6f74-abe2-4ab1-9323-da79597ca7bd_64906026.JPG',
+    ],
     recommendedVideo: '/media/sensors/dht11-demo.mp4',
     simulation: {
       type: 'slider',
@@ -100,7 +104,10 @@ void loop() {
 }`,
     recommendedPhoto: '/media/sensors/hc-sr04.jpg',
     userUploadedFilename1: 'ultrasonic.JPG',
-    photos: ['/media/sensors/ultrasonic.JPG'],
+    photos: [
+      '/media/sensors/ultrasonic.JPG',
+      './assets/aistudio/IMG_9252__2__d341c50f.JPG',
+    ],
     recommendedVideo: '/media/sensors/hc-sr04-demo.mp4',
     simulation: {
       type: 'slider',
@@ -317,6 +324,7 @@ void loop() {
   delay(1500);
 }`,
     recommendedPhoto: '/media/sensors/raindrop-sensor.jpg',
+    photos: ['./assets/aistudio/WhatsApp_Image_2026-12-04_at_10.48.35_6e03c638.jpeg'],
     recommendedVideo: '/media/sensors/raindrop-demo.mp4',
     simulation: {
       type: 'toggle',
@@ -363,6 +371,10 @@ void loop() {
   delay(500);
 }`,
     recommendedPhoto: '/media/sensors/water-level.jpg',
+    photos: [
+      './assets/aistudio/IMG_9286_1077806f.JPG',
+      './assets/aistudio/WhatsApp_Image_2026-12-04_at_10.48.35_6e03c638.jpeg',
+    ],
     recommendedVideo: '/media/sensors/water-level-demo.mp4',
     simulation: {
       type: 'slider',
@@ -555,6 +567,7 @@ void loop() {
   delay(100);
 }`,
     recommendedPhoto: '/media/sensors/obstacle-avoidance.jpg',
+    photos: ['./assets/aistudio/IMG_9252__2__d341c50f.JPG'],
     recommendedVideo: '/media/sensors/obstacle-avoidance-demo.mp4',
     simulation: {
       type: 'toggle',
@@ -642,6 +655,7 @@ void loop() {
   }
 }`,
     recommendedPhoto: '/media/sensors/ttp223b-touch.jpg',
+    photos: ['./assets/aistudio/IMG_9252__2__d341c50f.JPG'],
     recommendedVideo: '/media/sensors/ttp223b-demo.mp4',
     simulation: {
       type: 'toggle',
