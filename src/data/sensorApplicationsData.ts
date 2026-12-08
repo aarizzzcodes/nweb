@@ -5,6 +5,8 @@ export interface ExplainedSensorInApp {
   signalType: string;
   voltage: string;
   whatItIs: string;
+  measures: string;
+  calculates: string;
   howItWorks: string;
   roleInCircuit: string;
 }
@@ -42,6 +44,10 @@ export const SENSOR_APPLICATIONS_DATA: SensorApplicationItem[] = [
         voltage: '3.3V – 5.5V DC',
         whatItIs:
           'A compact digital climate module inside a blue perforated housing mounted on a 3-pin breakout PCB with an onboard pull-up resistor.',
+        measures:
+          'Capacitive dielectric shifts in a moisture-sensitive polymer film and resistance changes across an internal NTC thermistor.',
+        calculates:
+          'Calibrated ambient temperature (°C) and relative humidity (%RH) transmitted over a single-wire digital bus.',
         howItWorks:
           'Pairs a capacitive polymer humidity element (whose electrical capacitance shifts with ambient moisture) with an NTC thermistor (whose resistance drops as temperature rises). An internal 8-bit MCU digitizes both values into a calibrated 40-bit serial frame.',
         roleInCircuit:
@@ -69,6 +75,10 @@ export const SENSOR_APPLICATIONS_DATA: SensorApplicationItem[] = [
         voltage: '3V – 5V DC',
         whatItIs:
           'A red PCB depth probe with 10 alternating exposed tinned-copper tracks and an onboard SMD transistor amplification stage.',
+        measures:
+          'Electrical conductance across submerged parallel copper tracks as water bridges more exposed trace height.',
+        calculates:
+          'Fluid level depth (0–40 mm) and spill/overflow alerts by converting the rising analog voltage (0–5V) in the Arduino ADC.',
         howItWorks:
           'When dry, the interleaved power and sense traces form an open circuit (~0V output). Because water conducts electrical current, submerging more copper height reduces resistance proportionally and produces a smooth analog voltage climb.',
         roleInCircuit:
@@ -96,6 +106,10 @@ export const SENSOR_APPLICATIONS_DATA: SensorApplicationItem[] = [
         voltage: '5V DC',
         whatItIs:
           'Dual silver 40 kHz piezoelectric sonar transducers (Transmitter & Receiver) seated along the lower-right breadboard rail.',
+        measures:
+          'Round-trip echo travel time (in µs) of a 40 kHz ultrasonic sound burst reflecting off a target.',
+        calculates:
+          'Exact non-contact distance (2–400 cm) via Distance = (Echo Time × 0.0343 cm/µs) / 2.',
         howItWorks:
           'Emits an 8-cycle 40 kHz ultrasonic sound burst when pulsed on `TRIG` and measures the echo return duration on `ECHO`, computing target distance via acoustic time-of-flight (`Distance = Time × 0.034 / 2`).',
         roleInCircuit:
@@ -109,6 +123,10 @@ export const SENSOR_APPLICATIONS_DATA: SensorApplicationItem[] = [
         voltage: '3.3V – 5V DC',
         whatItIs:
           'A clear 950 nm infrared emitter LED paired alongside a dark IR photodiode receiver mounted next to the ultrasonic module.',
+        measures:
+          'Reflected 950 nm infrared light energy bouncing back from objects inside its 2–30 cm cone.',
+        calculates:
+          'Fast binary close-range obstacle confirmation (LOW = obstruction ahead, HIGH = clear path).',
         howItWorks:
           'Projects invisible infrared light forward; when a nearby object reflects IR energy back onto the photodiode, its comparator circuitry switches the output pin `LOW` in microseconds.',
         roleInCircuit:
@@ -122,6 +140,10 @@ export const SENSOR_APPLICATIONS_DATA: SensorApplicationItem[] = [
         voltage: '2V – 5.5V DC',
         whatItIs:
           'A square blue PCB with a concentric circular copper sensing pad (`Touch Sensor`) connected off the right side of the breadboard.',
+        measures:
+          'Picofarad shifts in electrostatic capacitance on its spiral copper pad when a human finger touches or approaches.',
+        calculates:
+          'Solid-state touch/tap state (HIGH = touched) to arm, disarm, or silence the alarm without mechanical buttons.',
         howItWorks:
           'Continuously measures the baseline electrical capacitance of its spiral copper pad. A fingertip adds human-body capacitance, which the TTP223B IC detects and converts into a crisp `HIGH` logic output with zero moving parts.',
         roleInCircuit:
@@ -134,6 +156,10 @@ export const SENSOR_APPLICATIONS_DATA: SensorApplicationItem[] = [
         voltage: '5V DC',
         whatItIs:
           'A round black cylindrical acoustic sounder mounted on the lower-left breadboard corner.',
+        measures:
+          'Active output actuator (receives a 5V digital drive signal from the Arduino rather than measuring a physical input).',
+        calculates:
+          'Converts digital alarm logic from the microcontroller into an immediate audible warning tone.',
         howItWorks:
           'Houses an internal drive oscillator and piezoelectric ceramic disc that vibrates at an audible tone frequency the instant DC voltage is applied from an Arduino digital pin.',
         roleInCircuit:
@@ -161,6 +187,10 @@ export const SENSOR_APPLICATIONS_DATA: SensorApplicationItem[] = [
         voltage: '3.3V – 5V DC',
         whatItIs:
           'A black PCB collector plate patterned with wide interdigitated copper fingers wired into a blue LM393 voltage-comparator module with an adjustable blue trimmer potentiometer.',
+        measures:
+          'Electrical resistance drop across exposed copper tracks as raindrops bridge adjacent conductors.',
+        calculates:
+          'Precipitation intensity (dry, drizzle, heavy rain) on AO and an instant rain-onset trigger on DO.',
         howItWorks:
           'Dry interdigitated tracks present near-infinite resistance. Falling raindrops bridge adjacent conductors and lower resistance proportionally—providing a continuous wetness reading on `AO` and a sharp digital `DO` trigger once moisture passes the potentiometer setpoint.',
         roleInCircuit:
@@ -174,6 +204,10 @@ export const SENSOR_APPLICATIONS_DATA: SensorApplicationItem[] = [
         voltage: '3V – 5V DC',
         whatItIs:
           'A red parallel-trace liquid depth sensor wired to the upper Arduino UNO R4 Minima board in the background.',
+        measures:
+          'Conductance across exposed parallel copper tracks as standing water rises along the strip.',
+        calculates:
+          'Accumulated standing-water depth (mm) and runoff/flood level from its rising analog voltage.',
         howItWorks:
           'Parallel copper tracks bridge progressively as collected water rises along the sensor strip, outputting a higher analog voltage to the microcontroller ADC.',
         roleInCircuit:
@@ -187,6 +221,10 @@ export const SENSOR_APPLICATIONS_DATA: SensorApplicationItem[] = [
         voltage: '3.3V – 5V DC',
         whatItIs:
           'A compact 3-lead TO-92 semiconductor sensor wired directly on foreground jumper leads with an external pull-up/bias resistor into the powered Arduino headers.',
+        measures:
+          'Hall voltage shifts induced across the semiconductor die by passing magnetic fields.',
+        calculates:
+          'Magnetic flux intensity or discrete magnetic pulses (e.g., anemometer wind RPM or tipping-bucket rain gauge counts).',
         howItWorks:
           'Biased via the external resistor, the solid-state sensing die shifts its output voltage cleanly in response to external magnetic flux or state changes without needing a carrier breakout PCB.',
         roleInCircuit:

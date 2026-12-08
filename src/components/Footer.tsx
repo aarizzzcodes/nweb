@@ -50,6 +50,9 @@ export const Footer: React.FC = () => {
                     <a href="#projects" className="footer-nav-link">Featured Projects</a>
                   </li>
                   <li>
+                    <a href="#hardware-teardowns" className="footer-nav-link">Hardware Teardowns</a>
+                  </li>
+                  <li>
                     <a href="#gallery" className="footer-nav-link">Hardware Photo Gallery</a>
                   </li>
                   <li>

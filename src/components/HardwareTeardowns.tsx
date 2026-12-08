@@ -1,7 +1,7 @@
 // Portfolio module: HardwareTeardowns
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Eye, Crosshair, Maximize2, X, Cpu, BookOpen, ChevronDown, Wrench } from 'lucide-react';
+import { Eye, Crosshair, Maximize2, X, Cpu, BookOpen, ChevronDown, Wrench, ListOrdered } from 'lucide-react';
 import { ScrollReveal } from './ScrollReveal';
 import { HARDWARE_TEARDOWNS, TeardownItem, TeardownPin } from '../data/teardownsData';
 import { resolveMediaPath } from '../utils/media';
@@ -157,7 +157,7 @@ const TeardownStage: React.FC<TeardownStageProps> = ({
             type="button"
             className={`teardown-pin-btn ${active ? 'is-active' : ''} ${focused ? 'is-focused' : ''}`}
             style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
-            aria-label={`${pin.name}: ${pin.role}`}
+            aria-label={`Part 0${pin.index} — ${pin.name}: ${pin.role}`}
             aria-pressed={focused}
             onMouseEnter={() => onSelectPin(pin.id)}
             onMouseLeave={() => {
@@ -214,6 +214,67 @@ const TeardownStage: React.FC<TeardownStageProps> = ({
   );
 };
 
+interface MappedPartsListProps {
+  item: TeardownItem;
+  activePinId: string | null;
+  showAll: boolean;
+  onSelectPin: (id: string | null) => void;
+  isModal?: boolean;
+}
+
+/**
+ * Renders a strict 1-to-1 numbered breakdown (Part 01 -> Part 0N) synchronized with the
+ * numbered pins on the photograph so there is zero ambiguity between pin numbers and explanations.
+ */
+const MappedPartsBreakdown: React.FC<MappedPartsListProps> = ({
+  item,
+  activePinId,
+  showAll,
+  onSelectPin,
+  isModal = false,
+}) => {
+  return (
+    <div
+      className={`teardown-mapped-list ${isModal ? 'is-modal-mapped' : ''}`}
+      role="list"
+      aria-label={`${item.deviceName} numbered parts 1 to ${item.pins.length} explained`}
+    >
+      {item.pins.map((pin) => {
+        const isSelected = activePinId === pin.id;
+
+        return (
+          <div
+            key={pin.id}
+            role="listitem"
+            className={`teardown-mapped-row ${isSelected ? 'is-selected' : ''}`}
+            onMouseEnter={() => onSelectPin(pin.id)}
+            onMouseLeave={() => {
+              if (!showAll) onSelectPin(null);
+            }}
+            onClick={() => onSelectPin(isSelected && !showAll ? null : pin.id)}
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onSelectPin(isSelected && !showAll ? null : pin.id);
+              }
+            }}
+          >
+            <div className="teardown-mapped-row-head">
+              <span className="teardown-mapped-badge">Part 0{pin.index}</span>
+              <div className="teardown-mapped-title-wrap">
+                <h4 className="teardown-mapped-title">{pin.name}</h4>
+                <span className="teardown-mapped-spec">{pin.keySpec}</span>
+              </div>
+            </div>
+            <p className="teardown-mapped-explanation">{pin.elaborateExplanation}</p>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 interface TeardownCardProps {
   item: TeardownItem;
   index: number;
@@ -229,6 +290,7 @@ const TeardownCard: React.FC<TeardownCardProps> = ({
 }) => {
   const [showAll, setShowAll] = useState(false);
   const [activePinId, setActivePinId] = useState<string | null>(null);
+  const [showPartsGuide, setShowPartsGuide] = useState(true);
   const [showTerms, setShowTerms] = useState(false);
 
   const handleToggleMode = () => {
@@ -257,7 +319,7 @@ const TeardownCard: React.FC<TeardownCardProps> = ({
           <div className="teardown-card-meta">
             <span>{item.category}</span>
             <span className="teardown-meta-dot" aria-hidden="true">·</span>
-            <span>{item.pins.length} Core Parts</span>
+            <span>Parts 01–0{item.pins.length} Mapped</span>
           </div>
           <h3 className="teardown-card-title">{item.deviceName}</h3>
         </div>
@@ -293,7 +355,7 @@ const TeardownCard: React.FC<TeardownCardProps> = ({
         onSelectPin={setActivePinId}
       />
 
-      {/* Interactive Quick-Inspect Component Bar + Terminology Explainer */}
+      {/* Strictly Mapped 1-to-1 Numbered Parts Breakdown + Engineering Glossary */}
       <div className="teardown-card-footer">
         <p className="teardown-card-subtitle">{item.subtitle}</p>
 
@@ -306,7 +368,8 @@ const TeardownCard: React.FC<TeardownCardProps> = ({
           </div>
         )}
 
-        <div className="teardown-parts-strip" role="list" aria-label={`${item.deviceName} core components`}>
+        {/* Quick-Jump Pin Selector Strip (01 .. 0N) */}
+        <div className="teardown-parts-strip" role="list" aria-label={`Jump to numbered pin on ${item.deviceName}`}>
           {item.pins.map((pin) => {
             const isSelected = activePinId === pin.id;
             return (
@@ -319,7 +382,10 @@ const TeardownCard: React.FC<TeardownCardProps> = ({
                 onMouseLeave={() => {
                   if (!showAll) setActivePinId(null);
                 }}
-                onClick={() => setActivePinId(isSelected && !showAll ? null : pin.id)}
+                onClick={() => {
+                  setShowPartsGuide(true);
+                  setActivePinId(isSelected && !showAll ? null : pin.id);
+                }}
               >
                 <span className="teardown-part-num">0{pin.index}</span>
                 <span className="teardown-part-name">{pin.name}</span>
@@ -328,30 +394,42 @@ const TeardownCard: React.FC<TeardownCardProps> = ({
           })}
         </div>
 
-        {/* Mobile-Only Expanded Legend when "Show All Labels" is active (< 640px) so labels never overlap */}
-        {showAll && (
-          <div className="teardown-mobile-all-deck" aria-label={`All ${item.deviceName} component functions`}>
-            {item.pins.map((pin) => {
-              const isSelected = activePinId === pin.id;
-              return (
-                <button
-                  key={pin.id}
-                  type="button"
-                  className={`teardown-mobile-spec-row ${isSelected ? 'is-selected' : ''}`}
-                  onClick={() => setActivePinId(isSelected ? null : pin.id)}
-                >
-                  <span className="teardown-hud-idx">0{pin.index}</span>
-                  <div className="teardown-mobile-spec-copy">
-                    <strong>{pin.name}</strong>
-                    <span>{pin.role}</span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        )}
+        {/* Elaborate 1-to-1 Numbered Part Explanations (Part 01 -> Part 0N) */}
+        <div className="teardown-mapped-wrap">
+          <button
+            type="button"
+            className={`teardown-glossary-toggle ${showPartsGuide ? 'is-open' : ''}`}
+            onClick={() => setShowPartsGuide((prev) => !prev)}
+            aria-expanded={showPartsGuide}
+          >
+            <span className="teardown-glossary-toggle-left">
+              <ListOrdered size={14} aria-hidden="true" />
+              <span>Labelled Parts Explained (Part 01 – Part 0{item.pins.length})</span>
+            </span>
+            <ChevronDown size={15} className="teardown-glossary-chevron" aria-hidden="true" />
+          </button>
 
-        {/* Expandable Label Terminology Explainer */}
+          <AnimatePresence initial={false}>
+            {showPartsGuide && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] as const }}
+                style={{ overflow: 'hidden' }}
+              >
+                <MappedPartsBreakdown
+                  item={item}
+                  activePinId={activePinId}
+                  showAll={showAll}
+                  onSelectPin={setActivePinId}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* Separate General Engineering Glossary (distinct from numbered pins) */}
         {item.glossary.length > 0 && (
           <div className="teardown-glossary-wrap">
             <button
@@ -362,7 +440,7 @@ const TeardownCard: React.FC<TeardownCardProps> = ({
             >
               <span className="teardown-glossary-toggle-left">
                 <BookOpen size={14} aria-hidden="true" />
-                <span>Label Terms Explained ({item.glossary.length})</span>
+                <span>Engineering Terms Glossary ({item.glossary.length})</span>
               </span>
               <ChevronDown size={15} className="teardown-glossary-chevron" aria-hidden="true" />
             </button>
@@ -419,7 +497,7 @@ export const HardwareTeardowns: React.FC = () => {
         <span className="section-tag">Reverse Engineering &amp; Disassembly</span>
         <h2 className="section-title">Hardware Teardowns</h2>
         <p className="teardowns-lead">
-          Hands-on teardowns of real consumer hardware mapped down to their core functional silicon, power stages, and mechanisms. Hover or tap any pulsing beacon to trace how each component works, or open Label Terms Explained for plain-English definitions.
+          Hands-on teardowns of real consumer hardware mapped 1-to-1 from numbered pins on the board to detailed component breakdowns below. Hover or tap any pin or numbered part row (Part 01 – Part 05) to highlight it live on the PCB.
         </p>
       </ScrollReveal>
 
@@ -459,7 +537,7 @@ export const HardwareTeardowns: React.FC = () => {
               <div className="teardown-modal-header">
                 <div className="teardown-modal-title-group">
                   <span className="teardown-modal-kicker">
-                    <Cpu size={13} /> {expandedState.item.category} · {expandedState.item.pins.length} Core Parts
+                    <Cpu size={13} /> {expandedState.item.category} · Parts 01–0{expandedState.item.pins.length}
                   </span>
                   <h3>{expandedState.item.deviceName}</h3>
                 </div>
@@ -500,11 +578,26 @@ export const HardwareTeardowns: React.FC = () => {
                     isModal
                   />
 
+                  {/* Strict 1-to-1 Numbered Parts Breakdown inside Modal */}
+                  <div className="teardown-modal-glossary">
+                    <div className="teardown-modal-glossary-heading">
+                      <ListOrdered size={14} aria-hidden="true" />
+                      <span>Labelled Parts Explained (Part 01 – Part 0{expandedState.item.pins.length})</span>
+                    </div>
+                    <MappedPartsBreakdown
+                      item={expandedState.item}
+                      activePinId={modalActivePin}
+                      showAll={expandedState.showAll}
+                      onSelectPin={setModalActivePin}
+                      isModal
+                    />
+                  </div>
+
                   {expandedState.item.glossary.length > 0 && (
                     <div className="teardown-modal-glossary">
                       <div className="teardown-modal-glossary-heading">
                         <BookOpen size={14} aria-hidden="true" />
-                        <span>Label Terms Explained</span>
+                        <span>Engineering Terms Glossary</span>
                       </div>
                       <dl className="teardown-glossary-list is-modal-glossary">
                         {expandedState.item.glossary.map((entry) => (

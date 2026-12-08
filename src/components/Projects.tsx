@@ -84,9 +84,15 @@ export const Projects: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedProject]);
 
+  const scrollToSensorsLab = () => {
+    const target = document.getElementById('sensors-lab');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   const filteredProjects = PROJECTS.filter((project) => {
-    if (activeFilter === 'all') return true;
-    if (activeFilter === 'sensors') return false;
+    if (activeFilter === 'all' || activeFilter === 'sensors') return true;
     return project.category === activeFilter;
   });
 
@@ -106,8 +112,9 @@ export const Projects: React.FC = () => {
           All Projects
         </button>
         <button
-          className={`filter-btn sensor-filter-btn ${activeFilter === 'sensors' ? 'active' : ''}`}
-          onClick={() => setActiveFilter('sensors')}
+          type="button"
+          className="filter-btn sensor-filter-btn"
+          onClick={scrollToSensorsLab}
         >
           <Cpu size={15} style={{ marginRight: '6px' }} />
           Sensors Lab (22 Modules)
@@ -174,10 +181,11 @@ export const Projects: React.FC = () => {
                     <div className="project-links">
                       {project.id === 'sensors-lab-project' ? (
                         <button
+                          type="button"
                           className="icon-btn"
                           title="Open Sensors Lab"
                           aria-label="Open Sensors Lab"
-                          onClick={() => setActiveFilter('sensors')}
+                          onClick={scrollToSensorsLab}
                           style={{ background: 'none', border: 'none', cursor: 'pointer' }}
                         >
                           <Cpu size={18} />
@@ -197,14 +205,14 @@ export const Projects: React.FC = () => {
 
                       {project.demoUrl ? (
                         <a
-                          href={project.demoUrl}
+                          href={project.id === 'sensors-lab-project' ? '#sensors-lab' : project.demoUrl}
                           className="icon-btn"
                           title={project.id === 'sensors-lab-project' ? 'Launch Lab' : 'Live Demo'}
                           aria-label={project.id === 'sensors-lab-project' ? 'Launch Lab' : 'Live Demo'}
                           onClick={(e) => {
                             if (project.id === 'sensors-lab-project') {
                               e.preventDefault();
-                              setActiveFilter('sensors');
+                              scrollToSensorsLab();
                             } else if (project.demoUrl === '#') {
                               e.preventDefault();
                             }

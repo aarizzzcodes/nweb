@@ -163,7 +163,7 @@ export const SENSOR_GALLERY_PHOTOS: GalleryPhotoItem[] = [
   },
   {
     id: 'photo-hall-1',
-    sensorId: 'ky-024-hall',
+    sensorId: 'ky024',
     title: 'Linear Hall Effect Magnetic Sensor — Telemetry Focus',
     sensorName: 'Linear Hall Effect Magnetic Flux Sensor',
     sensorModel: 'KY-024 / 49E Hall',

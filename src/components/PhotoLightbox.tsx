@@ -1,6 +1,6 @@
 // Portfolio module: PhotoLightbox
-import React, { useState, useEffect } from 'react';
-import { X, ZoomIn, ZoomOut, RotateCcw, ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { X, ZoomIn, ZoomOut, ChevronLeft, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface PhotoLightboxProps {
@@ -30,32 +30,34 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
     setImageLoaded(false);
   }, [initialIndex, isOpen]);
 
+  const handleNext = useCallback(() => {
+    if (photos.length <= 1) return;
+    setCurrentIndex((prev) => (prev + 1) % photos.length);
+    setZoomLevel(1);
+    setImageLoaded(false);
+  }, [photos.length]);
+
+  const handlePrev = useCallback(() => {
+    if (photos.length <= 1) return;
+    setCurrentIndex((prev) => (prev === 0 ? photos.length - 1 : prev - 1));
+    setZoomLevel(1);
+    setImageLoaded(false);
+  }, [photos.length]);
+
   useEffect(() => {
+    if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (!isOpen) return;
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowRight' && photos.length > 1) handleNext();
       if (e.key === 'ArrowLeft' && photos.length > 1) handlePrev();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, currentIndex, photos.length]);
+  }, [isOpen, photos.length, onClose, handleNext, handlePrev]);
 
   if (!isOpen || photos.length === 0) return null;
 
-  const currentPhoto = photos[currentIndex];
-
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % photos.length);
-    setZoomLevel(1);
-    setImageLoaded(false);
-  };
-
-  const handlePrev = () => {
-    setCurrentIndex((prev) => (prev === 0 ? photos.length - 1 : prev - 1));
-    setZoomLevel(1);
-    setImageLoaded(false);
-  };
+  const currentPhoto = photos[currentIndex] || photos[0];
 
   const zoomIn = (e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
@@ -176,6 +178,7 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
               }}
               onClick={toggleZoom}
               draggable={false}
+              referrerPolicy="no-referrer"
             />
 
             {/* Smooth Floating Chevron Arrows (Desktop Navigation >= 768px) */}

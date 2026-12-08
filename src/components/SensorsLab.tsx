@@ -109,6 +109,8 @@ export const SensorsLab: React.FC = () => {
           s.name.toLowerCase().includes(q) ||
           s.model.toLowerCase().includes(q) ||
           s.whatItIs.toLowerCase().includes(q) ||
+          s.measures.toLowerCase().includes(q) ||
+          s.calculates.toLowerCase().includes(q) ||
           s.howItWorks.toLowerCase().includes(q)
       )
     );
@@ -126,7 +128,9 @@ export const SensorsLab: React.FC = () => {
             sensor.model.toLowerCase().includes(q) ||
             sensor.categoryLabel.toLowerCase().includes(q) ||
             sensor.interfaceType.toLowerCase().includes(q) ||
-            sensor.summary.toLowerCase().includes(q);
+            sensor.summary.toLowerCase().includes(q) ||
+            sensor.measures.toLowerCase().includes(q) ||
+            sensor.calculates.toLowerCase().includes(q);
 
           return matchesCategory && matchesSearch;
         });
@@ -375,6 +379,12 @@ export const SensorsLab: React.FC = () => {
 
                                 <div className="sensor-explained-grid">
                                   <p className="sensor-explained-line">
+                                    <strong>What it measures:</strong> {s.measures}
+                                  </p>
+                                  <p className="sensor-explained-line">
+                                    <strong>What it calculates:</strong> {s.calculates}
+                                  </p>
+                                  <p className="sensor-explained-line">
                                     <strong>What it is:</strong> {s.whatItIs}
                                   </p>
                                   <p className="sensor-explained-line">
@@ -523,6 +533,18 @@ export const SensorsLab: React.FC = () => {
                         {sensor.name}
                       </h4>
                       <p className="sensor-summary">{sensor.summary}</p>
+
+                      {/* Brief Measures -> Calculates Explanation */}
+                      <dl className="sensor-mc-block">
+                        <div className="sensor-mc-row">
+                          <dt className="sensor-mc-label">Measures</dt>
+                          <dd className="sensor-mc-value">{sensor.measures}</dd>
+                        </div>
+                        <div className="sensor-mc-row">
+                          <dt className="sensor-mc-label is-calc">Calculates</dt>
+                          <dd className="sensor-mc-value">{sensor.calculates}</dd>
+                        </div>
+                      </dl>
                     </div>
 
                     {/* Hardware Chips */}

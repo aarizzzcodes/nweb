@@ -10,6 +10,8 @@ export const SENSORS_DATA: SensorItem[] = [
     voltage: '3.3V – 5.5V DC',
     interfaceType: '1-Wire Digital Signal',
     summary: 'Measures ambient atmospheric temperature and relative humidity with single-bus digital communication.',
+    measures: 'Electrical capacitance shifts in a moisture-absorbing polymer film and resistance changes across an internal NTC thermistor.',
+    calculates: 'Calibrated relative humidity (%RH, 20–90%) and ambient temperature (°C, 0–50°C) packed into a 40-bit digital frame.',
     workingPrinciple:
       'Utilizes a capacitive humidity sensing element and a thermistor connected to a high-performance 8-bit microcontroller to output calibrated digital temperature and relative humidity readings.',
     pins: [
@@ -69,6 +71,8 @@ void loop() {
     voltage: '5V DC',
     interfaceType: 'Digital Trigger / Echo Pulses',
     summary: 'Measures non-contact target distances from 2cm to 400cm with 3mm precision using high-frequency 40kHz ultrasound.',
+    measures: 'Round-trip flight time (in µs) of a 40 kHz ultrasonic sound pulse bouncing off an object and returning to the receiver.',
+    calculates: 'Target distance in centimeters using Distance = (Echo Time × 0.0343 cm/µs) / 2.',
     workingPrinciple:
       'Transmits an 8-cycle sonic burst at 40kHz upon receiving a 10µs trigger pulse. Listens for the reflected wave on the echo pin; distance is calculated by elapsed transit time divided by sound velocity.',
     pins: [
@@ -127,6 +131,8 @@ void loop() {
     voltage: '4.5V – 20V DC',
     interfaceType: 'Digital High (3.3V) / Low (0V)',
     summary: 'Detects presence and motion of human bodies or infrared-emitting objects over a 120° cone up to 7 meters.',
+    measures: 'Sudden differential changes in passive infrared heat radiation (~9.4 µm body heat) sweeping across its dual pyroelectric slots.',
+    calculates: 'Binary warm-body motion presence (HIGH = movement detected up to 7 m, LOW = empty or stationary).',
     workingPrinciple:
       'Equipped with a dual-element pyroelectric sensor behind a Fresnel lens. As human body infrared patterns (approx. 9.4µm) sweep across the split sensor slots, a differential voltage triggers an output pulse.',
     pins: [
@@ -177,6 +183,8 @@ void loop() {
     voltage: '1.8V – 3.6V (3.3V Module)',
     interfaceType: 'I2C / SPI Bus Protocol',
     summary: 'High-accuracy barometric pressure, temperature, and calculated altitude sensor based on Bosch piezo-resistive MEMS.',
+    measures: 'Microscopic piezo-resistive diaphragm deflection caused by atmospheric air pressure (plus die temperature for compensation).',
+    calculates: 'Barometric pressure (hPa/Pa), ambient temperature (°C), and elevation/altitude in meters relative to sea-level pressure (1013.25 hPa).',
     workingPrinciple:
       'Piezo-resistive micromachined pressure sensing cell converts atmospheric pressure to electrical resistance, sampled by an ultra-low noise 24-bit internal ADC with calibrated factory offsets.',
     pins: [
@@ -232,6 +240,8 @@ void loop() {
     voltage: '3.3V – 5V DC',
     interfaceType: 'Analog Voltage (AO) & Digital Switch (DO)',
     summary: 'Monitors volumetric water content in soil by measuring electrical resistance between corrosion-resistant probes.',
+    measures: 'Electrical resistance (and conductivity) between two conductive metal fork prongs inserted into the soil.',
+    calculates: 'Relative soil hydration percentage (%) from the analog voltage drop (AO) and an automatic dry/wet pump trigger (DO).',
     workingPrinciple:
       'Dry soil presents high electrical resistance resulting in high analog output, whereas moist soil conducts electrical current across the conductive pads, dropping voltage output proportionally.',
     pins: [
@@ -291,6 +301,8 @@ void loop() {
     voltage: '3.3V – 5V DC',
     interfaceType: 'Analog (AO) & Digital (DO)',
     summary: 'Detects precipitation and liquid droplets on an exposed nickel-plated interdigitated track plate.',
+    measures: 'Electrical resistance drop across exposed parallel nickel-plated copper tracks as falling water droplets bridge adjacent traces.',
+    calculates: 'Rainfall intensity (dry, light drizzle, or heavy rain) on AO and an instant wet-threshold alert switch on DO.',
     workingPrinciple:
       'Rain droplets bridging the exposed interdigitated PCB traces decrease electrical resistance between conductors, producing an immediate analog voltage drop and digital comparator switch.',
     pins: [
@@ -341,6 +353,8 @@ void loop() {
     voltage: '3V – 5V DC',
     interfaceType: 'Analog Voltage Output',
     summary: 'Measures fluid depth and reservoir liquid level through submerged parallel exposed conductive traces.',
+    measures: 'Electrical conductance across 10 exposed parallel copper traces as rising water shorts progressively more conductor area.',
+    calculates: 'Liquid depth in millimeters (0–40 mm) by mapping the proportional analog output voltage (0–5V) in the microcontroller ADC.',
     workingPrinciple:
       'Impedance across alternating parallel lines decreases linearly as immersion depth increases, producing a continuous analog voltage proportional to liquid height.',
     pins: [
@@ -394,6 +408,8 @@ void loop() {
     voltage: '3.3V – 5V DC',
     interfaceType: 'Digital Switch Output (DO)',
     summary: 'Captures mechanical shock, vibrations, seismic tremors, and anti-theft tampering events.',
+    measures: 'Mechanical deflection of an internal spring-supported contact pole inside the sensor cylinder during knocks or shaking.',
+    calculates: 'Binary shock, vibration, or anti-theft tamper detection (HIGH digital pulse when vibration exceeds the trimmer threshold).',
     workingPrinciple:
       'Features an internal spring-supported mass contacting an electrical pole. Mechanical shock causes the spring to deflect and break/make electrical contact, read via an onboard LM393 comparator.',
     pins: [
@@ -438,6 +454,8 @@ void loop() {
     voltage: '3.3V – 5V DC',
     interfaceType: 'Analog (AO) & Digital (DO)',
     summary: 'Acoustic electret microphone detecting sound waves, clapping patterns, voice frequencies, and ambient noise.',
+    measures: 'Acoustic air-pressure waves vibrating an electret condenser diaphragm, amplified into a fluctuating analog voltage.',
+    calculates: 'Relative ambient sound level / audio waveform amplitude (AO) and sharp clap or noise-spike switch triggers (DO).',
     workingPrinciple:
       'Acoustic pressure variations vibrate an electret condenser diaphragm, producing microvolt fluctuations boosted through an onboard op-amp with adjustable gain potentiometer.',
     pins: [
@@ -490,6 +508,8 @@ void loop() {
     voltage: '3.3V – 5V DC',
     interfaceType: 'Digital (DO) & Analog (AO)',
     summary: 'Reflective optical sensor specifically engineered for line-following autonomous mobile robotics.',
+    measures: 'Intensity of 950 nm infrared light reflected off a nearby surface back into the phototransistor (white reflects, black absorbs).',
+    calculates: 'Surface reflectivity and black-vs-white guide-line tracking state for autonomous steering or cliff-edge detection.',
     workingPrinciple:
       'Emits continuous infrared light from an internal 950nm LED. Reflective white surfaces bounce light into the phototransistor, while dark black tape absorbs the infrared spectrum, altering conduction.',
     pins: [
@@ -537,6 +557,8 @@ void loop() {
     voltage: '3.3V – 5V DC',
     interfaceType: 'Digital Active-Low Output',
     summary: 'Compact proximity collision avoidance sensor with adjustable detection distance (2cm–30cm).',
+    measures: 'Reflected 950 nm infrared light bouncing back to the dark photodiode from any solid object within 2–30 cm.',
+    calculates: 'Immediate short-range obstacle presence flag (LOW = object ahead, HIGH = clear path) for reflex collision avoidance.',
     workingPrinciple:
       'Transmitter diode outputs modulated infrared rays. When an obstruction reflects light back to the photodiode receiver, the onboard LM393 comparator pulls output LOW and illuminates the onboard LED indicator.',
     pins: [
@@ -584,6 +606,8 @@ void loop() {
     voltage: '5V DC',
     interfaceType: 'Digital High/Low (TTL)',
     summary: '650nm visible red semiconductor laser diode emitting a concentrated, high-collimation coherent laser dot.',
+    measures: 'Active optical emitter (transmits a 5 mW 650 nm coherent red laser beam rather than passively measuring).',
+    calculates: 'Paired with a distant LDR or photodiode receiver, beam interruption calculates perimeter intrusion, object counts, or optical alignment.',
     workingPrinciple:
       'Emits a 5mW 650nm laser beam when powered. When focused onto a distant photoresistor or phototransistor, forms a long-range optical tripwire barrier.',
     pins: [
@@ -627,6 +651,8 @@ void loop() {
     voltage: '2V – 5.5V DC',
     interfaceType: 'Digital High/Low Switch',
     summary: 'Solid-state touch sensor pad replacing mechanical click buttons with zero mechanical contact wear.',
+    measures: 'Minute picofarad shifts in electrostatic capacitance on its copper spiral pad when a conductive human finger approaches.',
+    calculates: 'Debounced solid-state touch/tap state (HIGH = touched, LOW = idle) even through thin glass, acrylic, or wood.',
     workingPrinciple:
       'Monitors capacitive dielectric charge shifts caused by human finger proximity over the copper sensing pad. Can penetrate glass, plastic, and wood panels.',
     pins: [
@@ -672,6 +698,8 @@ void loop() {
     voltage: '0V – 25V Input (5V MCU)',
     interfaceType: 'Analog Voltage (0V–5V)',
     summary: 'Precision resistor divider circuit allowing microcontrollers to measure high battery voltages safely.',
+    measures: 'Stepped-down analog voltage across a precision 5:1 resistor divider (30 kΩ and 7.5 kΩ) kept safely below 5V.',
+    calculates: 'Actual source or battery pack voltage (0–25V) via V_in = V_ADC × 5 for charge monitoring and low-voltage cutoffs.',
     workingPrinciple:
       'Uses precision 30kΩ and 7.5kΩ resistors configured as a 5:1 divider. Scales input voltages up to 25V down to 5V (or up to 16.5V down to 3.3V) for microcontroller ADC pins.',
     pins: [
@@ -724,6 +752,8 @@ void loop() {
     voltage: '3.3V – 5V DC',
     interfaceType: 'Digital (DO) & Analog (AO)',
     summary: 'Infrared slotted optocoupler counting rotor pulses to calculate motor RPM and wheel velocity.',
+    measures: 'High-speed interruptions of an infrared beam across a 5 mm U-slot as a perforated encoder wheel spins through it.',
+    calculates: 'Shaft rotational speed via RPM = (Pulses/sec × 60) / Slots, plus linear wheel speed and odometry distance.',
     workingPrinciple:
       'Features a 5mm slot with an IR emitter facing an IR phototransistor. As a perforated encoder wheel spins through the slot, each spoke interrupts the beam and generates clean digital pulses.',
     pins: [
@@ -776,6 +806,8 @@ void loop() {
     voltage: '3.3V – 5V DC',
     interfaceType: 'Analog (AO) & Digital (DO)',
     summary: 'Measures continuous magnetic flux density and polarity changes from permanent magnets and electromagnets.',
+    measures: 'Hall voltage generated by the Lorentz force across a 49E semiconductor die when exposed to North or South magnetic fields.',
+    calculates: 'Continuous magnetic flux strength (Gauss/mT), pole polarity, and magnet proximity on AO plus a comparator trigger on DO.',
     workingPrinciple:
       'Operates via the Lorentz force on charge carriers inside a semiconductor Hall element, outputting analog voltage directly proportional to Gauss magnetic strength.',
     pins: [
@@ -825,6 +857,8 @@ void loop() {
     voltage: '4.5V – 24V DC',
     interfaceType: 'Digital Open-Collector / Switch',
     summary: 'Ultra-fast solid-state magnetic switch turning ON when a south magnetic pole approaches.',
+    measures: 'Presence of a magnetic field crossing the 3144 Hall IC magnetic operate threshold (B_op).',
+    calculates: 'Fast binary magnet detection (LOW = magnet present) to determine door/window closure or count motor/wheel revolutions.',
     workingPrinciple:
       'Contains an integrated Hall plate, voltage regulator, Schmitt trigger, and open-collector output transistor that snaps LOW upon reaching the magnetic operate point (Bop).',
     pins: [
@@ -871,6 +905,8 @@ void loop() {
     voltage: '3.3V – 5V DC',
     interfaceType: 'Digital State Switch',
     summary: 'Detects gravitational orientation change, tipping, and inversion angles greater than 15 degrees.',
+    measures: 'Gravity-driven rolling position of metallic spheres bridging or opening two gold-plated contacts inside a sealed cylinder.',
+    calculates: 'Upright vs. tilted/overturned state (triggers past ~15° inclination) for tip-over safety cutoffs and orientation sensing.',
     workingPrinciple:
       'Houses metallic conductive micro-balls inside an insulated tube. When upright, the balls roll across two gold-plated pins to bridge the circuit; when tilted, the balls roll away to break continuity.',
     pins: [
@@ -921,6 +957,8 @@ void loop() {
     voltage: '3V – 5V DC',
     interfaceType: 'Demodulated Digital Pulse Train',
     summary: 'Receives and decodes 38kHz modulated infrared signals from standard consumer handheld remote controls.',
+    measures: '940 nm infrared light bursts modulated at a 38 kHz carrier frequency while filtering out steady ambient sunlight or room lamps.',
+    calculates: 'Demodulated pulse timings decoded into exact NEC/RC5/Sony hexadecimal remote-control button commands.',
     workingPrinciple:
       'Contains an internal PIN photodiode, preamplifier, bandpass filter centered at 38kHz, and demodulator, extracting clean digital hex bit streams from infrared remote pulses.',
     pins: [
@@ -971,6 +1009,8 @@ void loop() {
     voltage: '3.3V – 5V DC',
     interfaceType: 'Digital (DO) & Analog (AO)',
     summary: 'Photoresistor module with onboard precision comparator and sensitivity trimmer potentiometer.',
+    measures: 'Photoconductive resistance drop across a CdS photoresistor as ambient visible illumination increases.',
+    calculates: 'Continuous relative light level / lux index on AO and an automatic dusk-to-dawn day/night switch signal on DO.',
     workingPrinciple:
       'Photoresistor resistance drops dramatically under ambient illumination. The LM393 compares the voltage divider against an adjustable reference, triggering DO and providing continuous AO.',
     pins: [
@@ -1025,6 +1065,8 @@ void loop() {
     voltage: '3.3V – 5V DC',
     interfaceType: 'Analog Voltage Output',
     summary: 'Simple CdS (cadmium sulfide) photo-sensitive resistor module with onboard pullup resistor.',
+    measures: 'Voltage across a CdS photoresistor and 10 kΩ divider that shifts directly with incident photon intensity.',
+    calculates: 'Relative ambient brightness (0–100% / raw ADC light index) for sunlight logging, auto-dimming, or shadow counting.',
     workingPrinciple:
       'Forms an analog voltage divider with an onboard 10kΩ resistor. Incident photons promote electrons across the semiconductor band gap, lowering resistance proportionally to lumen density.',
     pins: [
@@ -1071,6 +1113,8 @@ void loop() {
     voltage: 'Signal / Power (< 2A)',
     interfaceType: '2.54mm Standard Header Pitch',
     summary: 'Multi-conductor flexible ribbon cables enabling rapid, solderless breadboard and GPIO pin headers interconnects.',
+    measures: 'Passive interconnect harness (not an active transducer)—routes 3.3V/5V power and raw analog, digital, or I2C sensor signals.',
+    calculates: 'Supports GPIO loopback continuity tests (LOW/HIGH link check) and preserves clean low-resistance signal paths to the MCU.',
     workingPrinciple:
       'High-grade copper strand conductors insulated in color-coded PVC with precision phosphor-bronze crimp connectors for vibration-resistant 2.54mm header engagement.',
     pins: [

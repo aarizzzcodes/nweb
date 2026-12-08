@@ -1,21 +1,16 @@
 // Portfolio module: SensorDetailModal
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   X,
-  Cpu,
   Zap,
   Activity,
   Code2,
   Copy,
   CheckCircle2,
-  FileImage,
-  Layers,
-  Sparkles,
   ChevronLeft,
   ChevronRight,
   ShieldCheck,
   Maximize2,
-  ZoomIn,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SensorItem } from '../types';
@@ -49,6 +44,31 @@ export const SensorDetailModal: React.FC<SensorDetailModalProps> = ({
       : false
   );
   const [triggered, setTriggered] = useState<boolean>(false);
+
+  // Reset modal tabs, active photo, and simulator defaults whenever the selected sensor changes
+  useEffect(() => {
+    setActivePhotoIdx(0);
+    setActiveTab('overview');
+    setCopiedCode(false);
+    setTriggered(false);
+    setSliderVal(
+      sensor.simulation?.type === 'slider' && typeof sensor.simulation.initialValue === 'number'
+        ? sensor.simulation.initialValue
+        : 0
+    );
+    setToggleVal(
+      sensor.simulation?.type === 'toggle' ? Boolean(sensor.simulation.initialValue) : false
+    );
+  }, [sensor]);
+
+  // Close modal on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onClose]);
 
   // Real photos resolution
   const sensorPhotos = sensor.photos || [];
@@ -247,7 +267,21 @@ export const SensorDetailModal: React.FC<SensorDetailModalProps> = ({
             {activeTab === 'overview' && (
               <div className="tab-pane">
                 <div className="modal-section-card">
-                  <h3>Working Principle & Physics</h3>
+                  <h3>What It Measures &amp; Calculates</h3>
+                  <dl className="sensor-mc-block is-modal-mc">
+                    <div className="sensor-mc-row">
+                      <dt className="sensor-mc-label">Measures</dt>
+                      <dd className="sensor-mc-value">{sensor.measures}</dd>
+                    </div>
+                    <div className="sensor-mc-row">
+                      <dt className="sensor-mc-label is-calc">Calculates</dt>
+                      <dd className="sensor-mc-value">{sensor.calculates}</dd>
+                    </div>
+                  </dl>
+                </div>
+
+                <div className="modal-section-card">
+                  <h3>Working Principle &amp; Physics</h3>
                   <p className="working-principle-text">{sensor.workingPrinciple}</p>
                 </div>
 
@@ -381,7 +415,7 @@ export const SensorDetailModal: React.FC<SensorDetailModalProps> = ({
                         className={`sim-pulse-btn ${triggered ? 'pulsing' : ''}`}
                         onClick={handleTrigger}
                       >
-                        <Activity size={16} /> Send 38kHz Trigger Pulse
+                        <Activity size={16} /> {sensor.simulation.label || 'Trigger Signal Pulse'}
                       </button>
                     </div>
                   )}

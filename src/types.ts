@@ -39,6 +39,8 @@ export interface SensorItem {
   interfaceType: string;
   workingPrinciple: string;
   summary: string;
+  measures: string;
+  calculates: string;
   pins: SensorPin[];
   applications: string[];
   codeSnippet: string;
